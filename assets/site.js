@@ -88,3 +88,89 @@ window.SITE_LINKS = {
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* ---- Theme: Auto / Light / Dark. Auto follows the visitor's system setting. ---- */
+(function () {
+  var root = document.documentElement, KEY = 'gm-theme';
+  function get() { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } }
+  function set(t) {
+    if (t === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', t);
+    try { if (t === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, t); } catch (e) {}
+    document.querySelectorAll('.theme button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === t)); });
+  }
+  document.querySelectorAll('.theme').forEach(function (g) {
+    g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.t); });
+  });
+  set(get());
+})();
+
+/* ---- Project marks: small charts drawn from each project's own data ---- */
+(function () {
+  var W = 320, H = 180, P = 16;
+  var weekly = [5785.1,7560.3,7981.9,8024.1,7788.6,8550.85,8359.8,8154.45,8591.2,7697.25,8372.55,8651.0,8373.0,3229.25]; // Maple & Bean weekly revenue, Q3 2026
+  var sessions = [-145,210,-320,465,60,690,820,-1050,760,1040]; // Replay Log sample sessions (demo data)
+  function f(n) { return n.toFixed(1); }
+  var draw = {
+    'maple-bean': function () {
+      var max = Math.max.apply(null, weekly), n = weekly.length, gw = (W - 2 * P) / n, bw = gw * 0.62;
+      var s = '<line class="grid" x1="' + P + '" x2="' + (W - P) + '" y1="' + (H - P) + '" y2="' + (H - P) + '"/>';
+      weekly.forEach(function (v, i) {
+        var h = (H - 2 * P - 10) * v / max, x = P + i * gw + (gw - bw) / 2, cls = (i === 0 || i === n - 1) ? 'quiet' : (v === max ? 'find' : 'lead');
+        s += '<rect class="grow ' + cls + '" style="animation-delay:' + (i * 35) + 'ms" x="' + f(x) + '" y="' + f(H - P - h) + '" width="' + f(bw) + '" height="' + f(h) + '" rx="2"/>';
+      });
+      return s;
+    },
+    'sb-tiling': function () {
+      var cols = 8, rows = 4, gap = 6, tw = (W - 2 * P - (cols - 1) * gap) / cols, th = (H - 2 * P - (rows - 1) * gap) / rows;
+      var route = [[0,3],[1,3],[2,3],[2,2],[3,2],[4,2],[4,1],[5,1],[6,1],[7,1],[7,0]], stations = {'0,3':'lead','2,2':'lead','5,1':'find','7,0':'lead'}, s = '';
+      for (var r = 0; r < rows; r++) for (var c = 0; c < cols; c++) {
+        var k = c + ',' + r, idx = -1;
+        route.forEach(function (p, i) { if (p[0] === c && p[1] === r) idx = i; });
+        var cls = stations[k] || (idx >= 0 ? 'lead soft' : 'tint');
+        s += '<rect class="' + (idx >= 0 ? 'pop ' : '') + cls + '"' + (idx >= 0 ? ' style="animation-delay:' + (idx * 50) + 'ms"' : '') +
+             ' x="' + f(P + c * (tw + gap)) + '" y="' + f(P + r * (th + gap)) + '" width="' + f(tw) + '" height="' + f(th) + '" rx="3"/>';
+      }
+      return s;
+    },
+    'mnq-replay-desk': function () {
+      var seed = 7, rnd = function () { return (seed = seed * 16807 % 2147483647) / 2147483647; };
+      var n = 28, cw = (W - 2 * P) / n, cut = 18, p = 100, bars = [], s = '';
+      for (var i = 0; i < n; i++) { var o = p, c = o + (rnd() - .47) * 6; bars.push([o, Math.max(o, c) + rnd() * 3, Math.min(o, c) - rnd() * 3, c]); p = c; }
+      var mx = Math.max.apply(null, bars.map(function (b) { return b[1]; })), mn = Math.min.apply(null, bars.map(function (b) { return b[2]; }));
+      var y = function (v) { return P + (mx - v) * (H - 2 * P) / (mx - mn); };
+      bars.forEach(function (b, i) {
+        var x = P + i * cw + cw / 2, up = b[3] >= b[0], seen = i <= cut, kind = seen ? (up ? 'lead' : 'quiet') : 'hollow';
+        var top = y(Math.max(b[0], b[3])), bh = Math.max(2, Math.abs(y(b[0]) - y(b[3])));
+        s += '<g class="pop" style="animation-delay:' + (i * 22) + 'ms"><line class="wick-' + kind + '" x1="' + f(x) + '" x2="' + f(x) + '" y1="' + f(y(b[1])) + '" y2="' + f(y(b[2])) + '"/>' +
+             '<rect class="' + kind + '" x="' + f(x - cw * .32) + '" y="' + f(top) + '" width="' + f(cw * .64) + '" height="' + f(bh) + '" rx="1"/></g>';
+      });
+      var cx = P + (cut + 1) * cw;
+      return s + '<line class="find-line pop" style="animation-delay:650ms" x1="' + f(cx) + '" x2="' + f(cx) + '" y1="' + (P - 6) + '" y2="' + (H - P + 6) + '"/>';
+    },
+    'replay-log': function () {
+      var c = 0, cum = sessions.map(function (v) { return c += v; }), mx = Math.max.apply(null, [0].concat(cum)), mn = Math.min.apply(null, [0].concat(cum)), n = cum.length;
+      var x = function (i) { return P + i * (W - 2 * P) / (n - 1); }, y = function (v) { return P + (mx - v) * (H - 2 * P) / (mx - mn); };
+      var d = cum.map(function (v, i) { return (i ? 'L' : 'M') + f(x(i)) + ' ' + f(y(v)); }).join(' ');
+      var s = '<line class="grid" x1="' + P + '" x2="' + (W - P) + '" y1="' + f(y(0)) + '" y2="' + f(y(0)) + '"/>' +
+              '<path class="tint pop" d="' + d + ' L' + f(x(n - 1)) + ' ' + f(y(0)) + ' L' + f(x(0)) + ' ' + f(y(0)) + ' Z"/>' +
+              '<path class="lead-line trace" style="--len:700" d="' + d + '"/>';
+      cum.forEach(function (v, i) { var broke = sessions[i] <= -1000;
+        s += '<circle class="pop ' + (broke ? 'find' : 'lead') + '" style="animation-delay:' + (350 + i * 45) + 'ms" cx="' + f(x(i)) + '" cy="' + f(y(v)) + '" r="' + (broke ? 5.5 : 3.5) + '"/>'; });
+      return s;
+    }
+  };
+  var labels = { 'maple-bean': 'Weekly revenue for Maple & Bean, peak week in red', 'sb-tiling': 'S.B. Tiling process route across a tile grid, waiting stage in red',
+                 'mnq-replay-desk': 'Candles split by a replay cursor in red', 'replay-log': 'Cumulative P&L of sample sessions, rule-breaking session in red' };
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-mark]'));
+  els.forEach(function (el) {
+    var k = el.getAttribute('data-mark'); if (!draw[k]) return;
+    el.outerHTML = '<svg class="mark-svg draw wait" data-k="' + k + '" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + labels[k] + '"><rect class="bg" width="' + W + '" height="' + H + '"/>' + draw[k]() + '</svg>';
+  });
+  var svgs = Array.prototype.slice.call(document.querySelectorAll('.mark-svg.wait'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('wait'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    svgs.forEach(function (s) { io.observe(s); });
+  } else svgs.forEach(function (s) { s.classList.remove('wait'); });
+})();

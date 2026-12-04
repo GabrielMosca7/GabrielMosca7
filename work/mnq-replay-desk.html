@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-CA" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MNQ Replay Desk Case Study — Gabriel Mosca</title>
+<meta name="description" content="A bar-by-bar futures replay simulator with honest fills, multi-timeframe aggregation and trade metrics.">
+<link rel="canonical" href="https://gabrielmosca7.github.io/GabrielMosca7/work/mnq-replay-desk.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MNQ Replay Desk Case Study — Gabriel Mosca">
+<meta property="og:description" content="A bar-by-bar futures replay simulator with honest fills, multi-timeframe aggregation and trade metrics.">
+<meta property="og:url" content="https://gabrielmosca7.github.io/GabrielMosca7/work/mnq-replay-desk.html">
+<meta property="og:image" content="https://gabrielmosca7.github.io/GabrielMosca7/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1019" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Gabriel Mosca, home"><span class="brand-mark" aria-hidden="true">GM</span>Gabriel Mosca</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm" data-link="resume" href="../resume.pdf" hidden>Résumé</a>
+      <a class="btn sm primary" href="../index.html#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="cs-head wrap">
+  <div class="crumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>MNQ Replay Desk</span></div>
+  <h1>MNQ Replay Desk</h1>
+  <p class="lede">A TradingView-style replay simulator for practising Micro Nasdaq futures (MNQ) trades bar by bar. Unlike TradingView, it keeps every result after you jump to another date.</p>
+  <div class="cs-ctas"><a class="btn primary" href="../projects/mnq-replay-desk/index.html">Open the live app <span class="arrow" aria-hidden="true">→</span></a><span class="label" style="align-self:center">Best on a computer</span></div>
+  <dl class="cs-meta"><div><dt>Type</dt><dd>Time-series web app</dd></div><div><dt>Data</dt><dd>1-minute MNQ bars; the demo uses synthetic sample data</dd></div><div><dt>Built with</dt><dd>JavaScript, HTML Canvas, IndexedDB</dd></div><div><dt>Timeline</dt><dd>November 2026</dd></div></dl>
+</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/mnq.webp" width="1440" height="860" alt="Candlestick chart with VWAP and moving averages, replay controls and an order ticket with stop loss and take profit"><figcaption>Replay view: 5-minute candles built from 1-minute data, VWAP and EMAs, and an order ticket with stop loss and take profit.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">A · The problem</span><div class="cs-body"><h2>Practice that disappears</h2>
+<p>TradingView's replay mode lets you trade historical data bar by bar, but it <strong>clears your trades when you change the date or skip ahead</strong>. So a practice session can't be reviewed later or compared with other sessions.</p>
+<p>I wanted a record that shows whether a strategy is actually working, built from the same kind of data a trader sees.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">B · The approach</span><div class="cs-body"><h2>Honest numbers first</h2>
+<ul>
+<li><strong>One source of truth.</strong> Everything is built from 1-minute bars. The 5-minute, 15-minute, 30-minute, 4-hour and daily candles are rolled up from them.</li>
+<li><strong>No look-ahead.</strong> Every number uses only bars already revealed, so results aren't inflated by future data.</li>
+<li><strong>Conservative fills.</strong> Stops and targets trigger on 1-minute highs and lows. If both are touched in the same minute, the stop is assumed to fill first.</li>
+<li><strong>Real costs.</strong> Commission per contract and slippage on market and stop orders are settings, not afterthoughts.</li>
+<li><strong>Clear time handling.</strong> Unix timestamps are read as UTC and the chart displays New York time. Text timestamps can be set to Eastern, Central or UTC.</li>
+</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">C · What I built</span><div class="cs-body"><h2>A full replay workstation</h2>
+<ul>
+<li>Candlestick chart with drawing tools, session-anchored VWAP with 1–3σ bands, and moving averages.</li>
+<li>Replay controls: play speeds from 0.5 to 25 bars per second, step by bar or minute, and jump to the next 9:30 open or the next session.</li>
+<li>Market, limit and stop orders with stop loss and take profit; working orders can be dragged on the chart.</li>
+<li>Trade log and stats: win rate, profit factor, expectancy, R-multiple and max drawdown, grouped into separate runs.</li>
+<li>CSV import from TradingView, NinjaTrader or a generic format, plus CSV export of trades.</li>
+</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">D · Results and reflection</span><div class="cs-body"><h2>The bug that taught me the most</h2>
+<p>When I compared my chart with TradingView, every candle was <strong>four hours off</strong>. I traced it to UTC timestamps being read as Eastern time. The import screen now asks which time zone the timestamps use.</p>
+<p>It was a good reminder that a clean-looking chart can still be wrong. Checking output against a trusted source is now part of how I test any data work.</p>
+<div class="callout">The demo loads synthetic sample data. Import your own 1-minute CSV under Market data to use real prices.</div>
+<div class="chips"><span class="chip">Time-series aggregation</span><span class="chip">Simulation logic</span><span class="chip">Performance metrics</span><span class="chip">Data validation</span><span class="chip">JavaScript</span><span class="chip">Canvas</span></div></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="sb-tiling.html">S.B. Tiling customer &amp; job system <span class="arrow" aria-hidden="true">→</span></a></div></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gabriel Mosca · Toronto, Ontario</span>
+    <span><a href="../index.html">Back to all work</a></span>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

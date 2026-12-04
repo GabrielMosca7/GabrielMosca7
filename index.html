@@ -1,257 +1,288 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-CA" data-base="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Gabriel Mosca Portfolio</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Data and business analyst projects by Gabriel Mosca, Business Technology Management student at Toronto Metropolitan University.">
+<title>Gabriel Mosca — Business &amp; Data Analyst Portfolio</title>
+<meta name="description" content="Gabriel Mosca is a Business Technology Management student at Toronto Metropolitan University building dashboards, data tools and business-system prototypes with SQL, Excel, Power BI, Python and JavaScript. Seeking data, BI and business analyst roles in Toronto from January 2027.">
+<link rel="canonical" href="https://gabrielmosca7.github.io/GabrielMosca7/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel Mosca — Business &amp; Data Analyst Portfolio">
+<meta property="og:description" content="Dashboards, data tools and a client capstone prototype. Seeking analyst roles in Toronto from January 2027.">
+<meta property="og:url" content="https://gabrielmosca7.github.io/GabrielMosca7/">
+<meta property="og:image" content="https://gabrielmosca7.github.io/GabrielMosca7/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1019" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<style>
-/* Layout: one reading column. Name and pitch up top, then each project as a case-study row: facts on the left, story on the right. Stacks on phones. */
-:root{
-  --bg:#F4F6F5; --surface:#FFFFFF; --ink:#142019; --muted:#56645C; --line:#D9E0DC;
-  --accent:#1E6B52; --accent-soft:#DDEEE6; --mark:#9A6414;
-  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
-  --f-data:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1513; --surface:#161E1B; --ink:#E3EAE6; --muted:#93A39A; --line:#26312C;
-  --accent:#5CC29A; --accent-soft:#16302A; --mark:#E2B04A; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0F1513; --surface:#161E1B; --ink:#E3EAE6; --muted:#93A39A; --line:#26312C;
-  --accent:#5CC29A; --accent-soft:#16302A; --mark:#E2B04A; color-scheme:dark}
-
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
-.page{max-width:1040px;margin:0 auto;padding-block:56px 48px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:grid;gap:72px}
-a{color:var(--accent);text-underline-offset:3px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
-.eyebrow{font:500 12px/1 var(--f-data);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-
-/* intro */
-.intro{display:grid;gap:20px;max-width:46rem}
-.intro h1{font-size:clamp(44px,8vw,76px);line-height:.95;font-weight:800;letter-spacing:-.03em}
-.intro h1 span{color:var(--accent)}
-.pitch{font-size:21px;line-height:1.5;margin:0;max-width:40rem}
-.status{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:15px;color:var(--muted)}
-.pill{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--f-data);color:var(--ink);background:var(--accent-soft);padding:6px 12px;border-radius:99px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--accent)}
-.contact{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.mail{font:500 15px var(--f-data);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 12px;user-select:all;overflow-wrap:anywhere}
-.btn{font:600 15px var(--f-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--muted)}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.btn.solid:hover{filter:brightness(1.08)}
-
-/* projects */
-.projects{display:grid;gap:28px}
-.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:12px}
-.sec-head h2{font-size:30px;font-weight:700;letter-spacing:-.01em}
-.project{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px 40px;padding-block:28px;border-bottom:1px solid var(--line)}
-.project:last-child{border-bottom:0}
-.facts{display:grid;gap:14px;align-content:start;margin:0}
-.facts div{display:grid;gap:2px}
-.facts dt{font:500 11px var(--f-data);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.facts dd{margin:0;font-size:15px;line-height:1.4}
-.story{display:grid;gap:16px;min-width:0}
-.story h3{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.02em;line-height:1.05}
-.lead{margin:0;font-size:19px;max-width:38rem}
-.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
-.parts h4{margin:0 0 4px;font:600 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--mark)}
-.parts p,.parts ul{margin:0;font-size:16px;color:var(--ink)}
-.parts ul{padding-left:18px}
-.parts li+li{margin-top:2px}
-.tools{display:flex;flex-wrap:wrap;gap:6px}
-.tool{font:500 12.5px var(--f-data);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:var(--muted);background:var(--surface)}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.note{font-size:14px;color:var(--muted)}
-
-/* skills */
-.skills{display:grid;gap:20px}
-.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.skill-grid h3{font:600 13px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.skill-grid p{margin:0;font-size:16px}
-
-footer{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.toast{font-size:14px;color:var(--accent);min-height:1.4em}
-
-@media (max-width:760px){
-  .page{gap:56px;padding-block:36px 40px}
-  .project{grid-template-columns:minmax(0,1fr)}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .parts{grid-template-columns:minmax(0,1fr)}
-  .skill-grid{grid-template-columns:minmax(0,1fr)}
-  .pitch{font-size:19px}
-}
-@media (prefers-reduced-motion:no-preference){.btn{transition:border-color .15s,filter .15s}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Gabriel Mosca","url":"https://gabrielmosca7.github.io/GabrielMosca7/",
+ "jobTitle":"Business Technology Management student","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"sameAs":["https://github.com/GabrielMosca7"]}
+</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-
-<div class="page">
-  <header class="intro">
-    <div class="eyebrow">Portfolio · Toronto</div>
-    <h1>Gabriel Mosca<span>.</span></h1>
-    <p class="pitch">Business Technology Management student at Toronto Metropolitan University. I build dashboards and small tools that turn messy numbers into clear decisions.</p>
-    <div class="status">
-      <span class="pill"><i></i>Open to analyst roles</span>
-      <span>Data, business, BI and reporting analyst · Graduating 2027</span>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Gabriel Mosca, home"><span class="brand-mark" aria-hidden="true">GM</span>Gabriel Mosca</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm" data-link="resume" href="resume.pdf" hidden>Résumé</a>
+      <a class="btn sm primary" href="#contact">Get in touch</a>
     </div>
-    <div class="contact">
-      <span class="mail" id="mail">gabrielmosca123@gmail.com</span>
-      <button type="button" class="btn" id="copyMail">Copy email</button>
-      <!-- Add your links here once you have them:
-      <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="btn" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub ↗</a>
-      -->
-    </div>
-    <div class="toast" id="toast" role="status"></div>
-  </header>
+  </div>
+</header>
 
-  <section class="projects" aria-labelledby="projects-h">
-    <div class="sec-head"><h2 id="projects-h">Projects</h2><span class="eyebrow">5 projects · each runs in your browser</span></div>
-
-    <article class="project" id="sb-tiling">
-      <dl class="facts">
-        <div><dt>Type</dt><dd>Capstone client project: customer and job management prototype</dd></div>
-        <div><dt>Client</dt><dd>S.B. Tiling, a Toronto tile-installation business</dd></div>
-        <div><dt>My role</dt><dd>Led the project management section on a six-person ITM 900 team at TMU</dd></div>
-        <div><dt>Built with</dt><dd>JavaScript, HTML/CSS · AI-assisted with Claude</dd></div>
-        <div><dt>Built</dt><dd>November 2026</dd></div>
-      </dl>
-      <div class="story">
-        <h3>S.B. Tiling Customer &amp; Job System</h3>
-        <p class="lead">A working prototype that takes a small trades business from phone calls and memory to one place for inquiries and itemized quotes.</p>
-        <div class="parts">
-          <div><h4>The problem</h4><p>The business wins work through referrals and phone calls, with no website and no central record of inquiries, quotes, jobs, invoices or payments.</p></div>
-          <div><h4>What I built</h4><p>The two use cases in scope: a customer site with a 3-step inquiry form, and an owner area where each inquiry becomes an itemized quote with live totals, a status and saved versions. Jobs, invoices and reviews are labelled mockups.</p></div>
-          <div><h4>What it shows</h4><ul><li>Requirements and use cases turned into working screens</li><li>To-be process and data model carried into the workflow</li><li>An owner dashboard: new inquiries, quotes waiting, pipeline by status</li></ul></div>
-          <div><h4>Why it matters</h4><p>The owner keeps control of pricing and approving extra work; the system only takes over the admin. Quote totals use whole cents, so they always add up exactly.</p></div>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="avail"><i aria-hidden="true"></i>Available full-time from January 2027</span>
+        <h1>I turn business questions into <em>dashboards, data tools and working systems.</em></h1>
+        <p class="intro">I'm Gabriel, a Business Technology Management student at Toronto Metropolitan University. I map how a business works, find what the data says, and build something the owner can act on, like a quoting system for a trades business, a café sales review, or a backtesting app for futures data.</p>
+        <div class="hero-ctas">
+          <a class="btn primary" href="#work">See the work <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn" href="#contact">Contact me</a>
+          <a class="btn ghost" data-link="resume" href="resume.pdf" hidden>Download résumé</a>
         </div>
-        <div class="tools"><span class="tool">Requirements</span><span class="tool">Use cases</span><span class="tool">BPMN</span><span class="tool">ERD</span><span class="tool">JavaScript</span><span class="tool">Dashboard</span></div>
-        <div class="actions"><a class="btn solid" href="projects/sb-tiling/index.html">Open the prototype →</a><span class="note">Sample data only</span></div>
-      </div>
-    </article>
-
-    <article class="project" id="maple-bean">
-      <dl class="facts">
-        <div><dt>Type</dt><dd>Sales dashboard</dd></div>
-        <div><dt>Data</dt><dd>Simulated sales for a fictional café, Jul–Sep 2026</dd></div>
-        <div><dt>Built with</dt><dd>Python, D3.js, HTML/CSS · AI-assisted with Claude</dd></div>
-        <div><dt>Built</dt><dd>October 2026</dd></div>
-      </dl>
-      <div class="story">
-        <h3>Maple &amp; Bean Q3 Dashboard</h3>
-        <p class="lead">A one-page sales review that tells a small café owner when to staff up, what sells, and which price to look at first.</p>
-        <div class="parts">
-          <div><h4>The problem</h4><p>A café owner had a quarter of sales and a cost sheet, but no quick way to see busy periods or which menu items earn the least per sale.</p></div>
-          <div><h4>What I built</h4><p>A Python script cleans the sales and sums them by month, week, weekday, hour and menu item, then joins the cost sheet to work out margins. The dashboard shows totals, trends and a margin table.</p></div>
-          <div><h4>What it shows</h4><ul><li>Data cleaning and aggregation</li><li>KPI design: revenue, gross profit, orders, average order</li><li>Margin analysis that flags items under 70%</li></ul></div>
-          <div><h4>The takeaway</h4><p>The page leads with one plain-language recommendation, built from the data, so the owner knows what to act on without reading every chart.</p></div>
+        <div class="hero-links">
+          <span>Toronto, ON</span>
+          <a href="https://github.com/GabrielMosca7" target="_blank" rel="noopener">GitHub ↗</a>
+          <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn ↗</a>
         </div>
-        <div class="tools"><span class="tool">Python</span><span class="tool">CSV</span><span class="tool">D3.js</span><span class="tool">KPIs</span><span class="tool">Margin analysis</span></div>
-        <div class="actions"><a class="btn solid" href="projects/maple-bean/index.html">Open the dashboard →</a></div>
       </div>
-    </article>
-
-    <article class="project" id="replay-log">
-      <dl class="facts">
-        <div><dt>Type</dt><dd>Trading journal web app</dd></div>
-        <div><dt>Data</dt><dd>Sessions the user enters. The demo can load sample sessions.</dd></div>
-        <div><dt>Built with</dt><dd>JavaScript, HTML/CSS, SVG charts · AI-assisted with Claude</dd></div>
-        <div><dt>Built</dt><dd>October 2026</dd></div>
-      </dl>
-      <div class="story">
-        <h3>Replay Log</h3>
-        <p class="lead">A journal for futures practice sessions that scores each one against prop-firm evaluation rules.</p>
-        <div class="parts">
-          <div><h4>The problem</h4><p>Practice sessions in TradingView's replay mode produce stats that are easy to lose and hard to compare from one week to the next.</p></div>
-          <div><h4>What I built</h4><p>An app that logs trades, win rate, profit factor, P&amp;L and drawdown for each session, checks it against a profit target and loss limits, and charts the trend. It can also read the numbers from a screenshot of the stats panel.</p></div>
-          <div><h4>What it shows</h4><ul><li>Metric design, like win rate weighted by trade count</li><li>Rule-based pass and fail flags</li><li>Filters by setup and tag, plus CSV export for Excel</li></ul></div>
-          <div><h4>Why it matters</h4><p>It turns a pile of one-off results into a record that shows whether a strategy is actually improving.</p></div>
-        </div>
-        <div class="tools"><span class="tool">JavaScript</span><span class="tool">SVG charts</span><span class="tool">CSV export</span><span class="tool">Rules engine</span></div>
-        <div class="actions"><a class="btn solid" href="projects/replay-log/index.html">Open the app →</a></div>
+      <div class="sheet" aria-label="Screens from three projects">
+        <figure class="s1"><img src="assets/img/sb-quote-sm.webp" width="960" height="573" alt="S.B. Tiling quote builder with line items, tax and saved versions" fetchpriority="high"><figcaption><b>Quote builder</b><span>S.B. Tiling</span></figcaption></figure>
+        <figure class="s2"><img src="assets/img/maple-sm.webp" width="960" height="573" alt="Maple and Bean dashboard with revenue, profit and order tiles"><figcaption><b>Sales review</b><span>Maple &amp; Bean</span></figcaption></figure>
+        <figure class="s3"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="MNQ Replay Desk candlestick chart with VWAP and order ticket"><figcaption><b>Replay chart</b><span>MNQ Desk</span></figcaption></figure>
       </div>
-    </article>
-
-    <article class="project" id="mnq-replay-desk">
-      <dl class="facts">
-        <div><dt>Type</dt><dd>Market replay and backtesting app</dd></div>
-        <div><dt>Data</dt><dd>1-minute Micro Nasdaq futures (MNQ) bars the user imports. The demo loads synthetic sample data.</dd></div>
-        <div><dt>Built with</dt><dd>JavaScript, HTML Canvas, IndexedDB · AI-assisted with Claude</dd></div>
-        <div><dt>Built</dt><dd>November 2026</dd></div>
-      </dl>
-      <div class="story">
-        <h3>MNQ Replay Desk</h3>
-        <p class="lead">A TradingView-style replay simulator for practising futures trades bar by bar, which keeps every result even after jumping to another date.</p>
-        <div class="parts">
-          <div><h4>The problem</h4><p>TradingView's replay mode clears your trades when you change the date or skip ahead, so a practice session can't be reviewed later or compared with others.</p></div>
-          <div><h4>What I built</h4><p>A charting app that replays 1-minute data and builds 5-minute to daily candles from it, simulates market, limit and stop orders with stop-loss and take-profit, and logs every closed trade. It also has drawing tools, VWAP and moving averages, and a focus mode.</p></div>
-          <div><h4>What it shows</h4><ul><li>Time-series aggregation across timeframes and time zones</li><li>Order-fill simulation with commission and slippage</li><li>Trade metrics: win rate, profit factor, expectancy, R-multiple, max drawdown</li><li>CSV import from several platforms, plus CSV export</li></ul></div>
-          <div><h4>Why it matters</h4><p>Every number uses only bars already revealed, so results aren't inflated by future data. Checking the chart against TradingView also caught a 4-hour shift in my data, which I traced to UTC timestamps being read as Eastern time.</p></div>
-        </div>
-        <div class="tools"><span class="tool">JavaScript</span><span class="tool">Canvas charts</span><span class="tool">Time series</span><span class="tool">Backtesting</span><span class="tool">CSV import/export</span></div>
-        <div class="actions"><a class="btn solid" href="projects/mnq-replay-desk/index.html">Open the replay desk →</a><span class="note">Best on a computer</span></div>
-      </div>
-    </article>
-
-    <article class="project" id="parlay-lab">
-      <dl class="facts">
-        <div><dt>Type</dt><dd>Expected-value calculator</dd></div>
-        <div><dt>Data</dt><dd>Prices and estimates the user enters. The demo can load an example.</dd></div>
-        <div><dt>Built with</dt><dd>JavaScript, HTML/CSS · AI-assisted with Claude</dd></div>
-        <div><dt>Built</dt><dd>September 2026</dd></div>
-      </dl>
-      <div class="story">
-        <h3>Parlay Lab</h3>
-        <p class="lead">A probability tool that checks whether a multi-leg bet has positive expected value, and how much to risk if it does.</p>
-        <div class="parts">
-          <div><h4>The problem</h4><p>Listed odds include the bookmaker's margin, so the real probability behind a price is hidden, and combining several legs hides it further.</p></div>
-          <div><h4>What I built</h4><p>A calculator that removes the margin to find a fair probability for each leg, compares it with the user's own estimate, and combines legs into expected value per $100.</p></div>
-          <div><h4>What it shows</h4><ul><li>Probability and expected-value modelling</li><li>Risk sizing with a quarter-Kelly stake</li><li>Flags when an assumption breaks, such as two legs from one game</li></ul></div>
-          <div><h4>Why it matters</h4><p>The same thinking applies to any decision under uncertainty: compare your estimate with the market's, size the risk, and track whether you were right.</p></div>
-        </div>
-        <div class="tools"><span class="tool">JavaScript</span><span class="tool">Probability</span><span class="tool">Expected value</span><span class="tool">Kelly sizing</span></div>
-        <div class="actions"><a class="btn solid" href="projects/parlay-lab/index.html">Open the calculator →</a></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="skills" aria-labelledby="skills-h">
-    <div class="sec-head"><h2 id="skills-h">Skills in these projects</h2></div>
-    <div class="skill-grid">
-      <div><h3>Analysis</h3><p>Requirements and use case modelling, process mapping, KPI design, margin analysis, trend and pattern analysis, backtest metrics, probability and expected value</p></div>
-      <div><h3>Data work</h3><p>Cleaning and aggregating raw data with Python, rolling up time series across timeframes and time zones, joining sources, exporting CSV for Excel</p></div>
-      <div><h3>Communication</h3><p>Dashboards and charts that lead with a clear takeaway, built for people who are not analysts</p></div>
     </div>
   </section>
 
-  <footer>
-    <span>Gabriel Mosca · Toronto, Ontario</span>
-    <span>Updated November 2026</span>
-  </footer>
-</div>
+  <section class="wrap" aria-label="At a glance">
+    <dl class="glance">
+      <div><dt>Looking for</dt><dd>Data, BI, business and reporting analyst roles</dd></div>
+      <div><dt>Available</dt><dd>Full-time from January 2027</dd></div>
+      <div><dt>Education</dt><dd>Business Technology Management, TMU · June 2027</dd></div>
+      <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
+      <div><dt>Proof</dt><dd>5 working projects, including a client capstone</dd></div>
+    </dl>
+  </section>
 
-<script>
-document.getElementById('copyMail').addEventListener('click', async () => {
-  const t = document.getElementById('toast'), text = document.getElementById('mail').textContent.trim();
-  try { await navigator.clipboard.writeText(text); t.textContent = 'Email copied'; }
-  catch (e) {
-    const r = document.createRange(); r.selectNodeContents(document.getElementById('mail'));
-    const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-    t.textContent = 'Email selected. Press Ctrl+C to copy.';
-  }
-  clearTimeout(window.__tt); window.__tt = setTimeout(() => t.textContent = '', 3000);
-});
-</script>
+  <section class="section" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">01 · Work</span>
+        <h2 id="work-h">Selected work</h2>
+        <p>Three case studies, each with a live version you can open. Every project runs in the browser on sample data, so nothing private is exposed.</p>
+      </div>
 
+      <div class="work-list">
+        <article class="case reveal" id="sb-tiling">
+          <a class="case-shot" href="work/sb-tiling.html" tabindex="-1" aria-hidden="true"><img src="assets/img/sb-owner-sm.webp" width="960" height="573" alt="" loading="lazy"></a>
+          <div class="case-body">
+            <span class="label mark">Client capstone · Business systems · Nov 2026</span>
+            <h3><a href="work/sb-tiling.html">S.B. Tiling customer &amp; job system</a></h3>
+            <p class="case-sum">A working prototype that moves a Toronto tile business from phone calls and memory to one place for inquiries and itemized quotes.</p>
+            <p class="proof">Took the team's requirements, BPMN process models and data model through to <b>2 working use cases</b>: online inquiry and quote preparation.</p>
+            <dl class="facts">
+              <div><dt>My role</dt><dd>Led project management on a six-person team; drew the as-is and to-be BPMN models</dd></div>
+              <div><dt>Shows</dt><dd>Requirements, process mapping, data modelling, dashboard design</dd></div>
+              <div><dt>Built with</dt><dd>BPMN, ERD, JavaScript, HTML/CSS</dd></div>
+            </dl>
+            <div class="case-links">
+              <a class="btn primary" href="work/sb-tiling.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href="projects/sb-tiling/index.html">Open the prototype</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" id="maple-bean">
+          <a class="case-shot" href="work/maple-bean.html" tabindex="-1" aria-hidden="true"><img src="assets/img/maple-sm.webp" width="960" height="573" alt="" loading="lazy"></a>
+          <div class="case-body">
+            <span class="label mark">Data analysis · Dashboard · Oct 2026</span>
+            <h3><a href="work/maple-bean.html">Maple &amp; Bean Q3 sales review</a></h3>
+            <p class="case-sum">A one-page review for a café owner: when to staff up, what sells, and which price to look at first. Built on simulated sales data.</p>
+            <p class="proof">Analyzed <b>11,599 orders</b> and <b>$107K</b> in revenue. Found food items earn 62–64% margins against 79–85% for coffee.</p>
+            <dl class="facts">
+              <div><dt>Data</dt><dd>3 months of simulated café sales plus a cost sheet</dd></div>
+              <div><dt>Shows</dt><dd>Data cleaning, KPI design, margin analysis, visualization</dd></div>
+              <div><dt>Built with</dt><dd>Python, D3.js, HTML/CSS</dd></div>
+            </dl>
+            <div class="case-links">
+              <a class="btn primary" href="work/maple-bean.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href="projects/maple-bean/index.html">Open the dashboard</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="case reveal" id="mnq-replay-desk">
+          <a class="case-shot" href="work/mnq-replay-desk.html" tabindex="-1" aria-hidden="true"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="" loading="lazy"></a>
+          <div class="case-body">
+            <span class="label mark">Time-series analysis · Web app · Nov 2026</span>
+            <h3><a href="work/mnq-replay-desk.html">MNQ Replay Desk</a></h3>
+            <p class="case-sum">A bar-by-bar replay simulator for Micro Nasdaq futures that keeps every practice trade, so results can be reviewed and compared later.</p>
+            <p class="proof">Checking the chart against TradingView caught a <b>4-hour data shift</b>, which I traced to UTC timestamps being read as Eastern time.</p>
+            <dl class="facts">
+              <div><dt>Data</dt><dd>1-minute bars rolled up to 5 higher timeframes</dd></div>
+              <div><dt>Shows</dt><dd>Time-series aggregation, simulation logic, performance metrics</dd></div>
+              <div><dt>Built with</dt><dd>JavaScript, HTML Canvas, IndexedDB</dd></div>
+            </dl>
+            <div class="case-links">
+              <a class="btn primary" href="work/mnq-replay-desk.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="btn" href="projects/mnq-replay-desk/index.html">Open the app</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="more reveal">
+        <span class="label">Also built</span>
+        <div class="more-grid">
+          <article class="mini" id="replay-log">
+            <img src="assets/img/replay-sm.webp" width="960" height="573" alt="Replay Log stats strip, trend chart and rule checks" loading="lazy">
+            <div>
+              <h3>Replay Log</h3>
+              <p>A practice-session journal that scores each session against evaluation rules and charts whether results are improving.</p>
+              <div class="tags">KPI design · rules engine · SVG charts · CSV export</div>
+              <a class="go" href="projects/replay-log/index.html">Open the app <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="mini" id="parlay-lab">
+            <img src="assets/img/parlay-sm.webp" width="960" height="573" alt="Parlay Lab expected-value verdict and leg inputs" loading="lazy">
+            <div>
+              <h3>Parlay Lab</h3>
+              <p>An expected-value calculator that strips the bookmaker's margin from odds, compares it with your own estimate and sizes the risk.</p>
+              <div class="tags">Probability · expected value · Kelly sizing</div>
+              <a class="go" href="projects/parlay-lab/index.html">Open the calculator <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">02 · Skills</span>
+        <h2 id="skills-h">Skills, with receipts</h2>
+        <p>Each skill is linked to the project where you can see it in use. A filled dot means the skill is central to that project; an outline means it plays a supporting part.</p>
+      </div>
+      <div class="matrix-wrap reveal">
+        <table class="matrix">
+          <caption class="vh">Skills mapped to the projects that show them</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:left">Skill</th>
+              <th scope="col"><a href="work/sb-tiling.html">S.B. Tiling</a></th>
+              <th scope="col"><a href="work/maple-bean.html">Maple &amp; Bean</a></th>
+              <th scope="col"><a href="work/mnq-replay-desk.html">MNQ Desk</a></th>
+              <th scope="col"><a href="projects/replay-log/index.html">Replay Log</a></th>
+              <th scope="col"><a href="projects/parlay-lab/index.html">Parlay Lab</a></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><th colspan="6" scope="colgroup">Business analysis</th></tr>
+            <tr><th scope="row">Requirements and use cases</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Process mapping (BPMN as-is / to-be)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Data modelling (ERD)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Project management</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
+            <tr class="grp"><th colspan="6" scope="colgroup">Data and analytics</th></tr>
+            <tr><th scope="row">Data cleaning and aggregation</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
+            <tr><th scope="row">KPI and metric design</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+            <tr><th scope="row">Margin and profitability analysis</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Time-series analysis</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
+            <tr><th scope="row">Probability and expected value</th><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr class="grp"><th colspan="6" scope="colgroup">Visualization and reporting</th></tr>
+            <tr><th scope="row">Dashboards that lead with a takeaway</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
+            <tr><th scope="row">Charts (D3.js, Canvas, SVG)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+            <tr class="grp"><th colspan="6" scope="colgroup">Tools and technology</th></tr>
+            <tr><th scope="row">Python</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">JavaScript, HTML and CSS</th><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr><th scope="row">CSV import and export</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="legend"><span><i class="dot" aria-hidden="true"></i>Central to the project</span><span><i class="dot half" aria-hidden="true"></i>Supporting</span><span>Scroll sideways on a phone to see every project</span></div>
+      <div class="toolkit reveal">
+        <span class="label">Also in my toolkit</span>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Power BI</span></div>
+        <p>Tools I've used outside these projects, so they aren't shown in the table above yet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="label">03 · About</span>
+        <h2 id="about-h">Between the business and the build</h2>
+      </div>
+      <div class="about">
+        <div class="prose reveal">
+          <p>Business Technology Management sits between how a company runs and the systems it runs on. That's where I like to work: <strong>figure out what the business actually needs, check it against the data, then build the thing that answers it.</strong></p>
+          <p>For my capstone, our six-person team took on S.B. Tiling, a Toronto tile-installation business with no website and no central record of its jobs. I led the project management work and drew the process models, and I built the working prototype from the team's requirements.</p>
+          <p>On my own time I build tools around data I care about, like café sales and futures prices. They're small, but each one goes from raw data to a decision: what to staff, what to reprice, or whether a strategy is improving.</p>
+          <p>Before this I spent 2025–2026 building trade-show booths at the Metro Toronto Convention Centre with Fortruss Designs. The work was coordination, quality checks and solving problems on site. I bring the same habit to data: check it against reality before trusting it.</p>
+          <div class="note-box"><span class="label">How I build</span>I use Claude as an AI pair-programmer. I define the problem, make the design and data decisions, and test the results against real sources. I'm glad to walk through how any project works.</div>
+        </div>
+        <div class="reveal">
+          <span class="label" style="display:block;margin-bottom:16px">Background</span>
+          <ol class="timeline">
+            <li><span class="when">Jun 2027</span><div><h3>Business Technology Management</h3><div class="org">Toronto Metropolitan University · expected graduation</div><p>Available for full-time work from January 2027.</p></div></li>
+            <li><span class="when">Fall 2026</span><div><h3>ITM 900 capstone: S.B. Tiling</h3><div class="org">Six-person client project</div><p>Led the project management section; drew the as-is and to-be BPMN models; built the prototype.</p></div></li>
+            <li><span class="when">2025–2026</span><div><h3>General labourer</h3><div class="org">Fortruss Designs · Toronto</div><p>Built booths for conventions and trade shows at the MTCC. Coordination, quality and compliance checks, on-site problem-solving.</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="wrap contact-grid">
+      <div>
+        <span class="label">04 · Contact</span>
+        <h2 id="contact-h" style="margin-top:16px">Hiring for an analyst role starting in 2027?</h2>
+        <p>I'd like to hear about it. Email is the fastest way to reach me, and I'm happy to walk through any project on a call.</p>
+      </div>
+      <div class="contact-actions">
+        <div class="mailrow">
+          <span class="mail" id="mail">gabrielmosca123@gmail.com</span>
+          <button type="button" class="btn primary" data-copy="mail" data-toast="toast">Copy email</button>
+        </div>
+        <div class="linkrow">
+          <a class="btn" href="mailto:gabrielmosca123@gmail.com">Open in mail app</a>
+          <a class="btn" href="https://github.com/GabrielMosca7" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn" data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn ↗</a>
+          <a class="btn" data-link="resume" href="resume.pdf" hidden>Résumé (PDF)</a>
+        </div>
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gabriel Mosca · Toronto, Ontario</span>
+    <span>Project data is simulated or sample data unless stated.</span>
+  </div>
+</footer>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

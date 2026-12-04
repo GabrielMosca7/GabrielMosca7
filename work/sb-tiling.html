@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-CA" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S.B. Tiling Case Study — Gabriel Mosca</title>
+<meta name="description" content="How a six-person capstone team turned a Toronto tile business's phone-and-memory process into a working inquiry and quoting prototype.">
+<link rel="canonical" href="https://gabrielmosca7.github.io/GabrielMosca7/work/sb-tiling.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="S.B. Tiling Case Study — Gabriel Mosca">
+<meta property="og:description" content="How a six-person capstone team turned a Toronto tile business's phone-and-memory process into a working inquiry and quoting prototype.">
+<meta property="og:url" content="https://gabrielmosca7.github.io/GabrielMosca7/work/sb-tiling.html">
+<meta property="og:image" content="https://gabrielmosca7.github.io/GabrielMosca7/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1019" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="../index.html" aria-label="Gabriel Mosca, home"><span class="brand-mark" aria-hidden="true">GM</span>Gabriel Mosca</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#work">Work</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn sm" data-link="resume" href="../resume.pdf" hidden>Résumé</a>
+      <a class="btn sm primary" href="../index.html#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+<header class="cs-head wrap">
+  <div class="crumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>S.B. Tiling</span></div>
+  <h1>S.B. Tiling customer &amp; job system</h1>
+  <p class="lede">A capstone client project. A Toronto tile-installation business ran on referrals, phone calls and memory. Our team designed a better way to handle inquiries and quotes, and I built a working prototype of it.</p>
+  <div class="cs-ctas"><a class="btn primary" href="../projects/sb-tiling/index.html">Open the live prototype <span class="arrow" aria-hidden="true">→</span></a><span class="label" style="align-self:center">Sample data only</span></div>
+  <dl class="cs-meta"><div><dt>Type</dt><dd>Client capstone (ITM 900, TMU)</dd></div><div><dt>My role</dt><dd>Led project management; drew the BPMN models; built the prototype</dd></div><div><dt>Team</dt><dd>Six students</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div></dl>
+</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/sb-owner.webp" width="1440" height="860" alt="Owner dashboard showing new inquiries, quotes waiting, quote pipeline by status and inquiries by type of work"><figcaption>The owner dashboard: new inquiries, quotes waiting on a decision, and the quote pipeline by status.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">A · The problem</span><div class="cs-body"><h2>A growing business with no system behind it</h2>
+<p>S.B. Tiling installs tile in Toronto homes: bathrooms, kitchen backsplashes, floors and shower surrounds. Work comes in through referrals and phone calls. When we started, there was <strong>no website and no central record</strong> of inquiries, quotes, jobs, invoices or payments.</p>
+<p>That matters because every inquiry depends on someone remembering to follow up, and every quote is rebuilt from scratch. The people who benefit from fixing it are the owner, who spends less time on admin, and customers, who get a clear, itemized price.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">B · The approach</span><div class="cs-body"><h2>From current process to a scoped solution</h2>
+<ol class="steps">
+<li><div><b>Requirements and use cases.</b> The team documented what the owner and customers need, then wrote the use cases the system would support.</div></li>
+<li><div><b>As-is and to-be process models.</b> I drew both BPMN models: how an inquiry becomes a job today, and how it would flow with the new system.</div></li>
+<li><div><b>Data model.</b> An ERD of the business's records, which the prototype's screens and workflow follow.</div></li>
+<li><div><b>Scope for the prototype.</b> Two use cases built for real, <em>Submit an inquiry</em> and <em>Prepare a quote</em>. Jobs, invoices and reviews are shown as clearly labelled mockups.</div></li>
+</ol>
+<h3>Key design decisions</h3>
+<ul>
+<li><strong>The owner stays in control.</strong> The owner sets every price and approves any extra work. The system only adds up the amounts and handles the admin.</li>
+<li><strong>Money is exact.</strong> Quote totals are calculated in whole cents, so line items, 13% HST and totals always add up.</li>
+<li><strong>Nothing is lost.</strong> Every saved quote keeps a version that can be restored, with an activity log for each inquiry.</li>
+</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">C · What I built</span><div class="cs-body"><h2>A customer site and an owner workspace</h2>
+<p><strong>For customers:</strong> a website covering services, sample work and a four-step process, ending in a 3-step inquiry form. A submitted inquiry appears straight away in the owner's dashboard.</p>
+<p><strong>For the owner:</strong> a dashboard with new inquiries, quotes waiting and the pipeline by status. Each inquiry has a status tracker (received, quote drafted, sent, accepted) and opens into a quote builder. The builder has line items, quick-add lines for common work, a tax rate, notes for the customer and saved versions.</p>
+<div class="two-shots"><figure class="shot"><img src="../assets/img/sb-customer.webp" width="1440" height="860" alt="Customer website hero for S.B. Tiling with request-a-quote button" loading="lazy"><figcaption>Customer site. The photos are placeholders until real project photos are added.</figcaption></figure><figure class="shot"><img src="../assets/img/sb-quote.webp" width="1440" height="860" alt="Quote builder with three line items, quick-add buttons, tax rate and status controls" loading="lazy"><figcaption>Quote builder: owner-set prices, live totals and saved versions.</figcaption></figure></div></div></section><section class="cs-sec wrap reveal"><span class="label mark">D · Results</span><div class="cs-body"><h2>What the prototype delivers</h2>
+<div class="stats">
+<div class="stat"><span class="v">2</span><span class="k">use cases working end to end</span></div>
+<div class="stat"><span class="v">4</span><span class="k">quote statuses tracked, from draft to declined</span></div>
+<div class="stat"><span class="v">13%</span><span class="k">HST applied by default, editable per quote</span></div>
+<div class="stat"><span class="v">3</span><span class="k">modules shown as labelled mockups</span></div>
+</div>
+<p>It's a prototype running on sample data, so there are no live business results yet. What it shows is the full path from analysis (requirements, BPMN and ERD) to a tool the owner could actually use.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">E · Next steps</span><div class="cs-body"><h2>What would come next</h2>
+<ul>
+<li>Replace the sample renders with photos of completed projects before any launch.</li>
+<li>Build the jobs, invoices and reviews modules that are currently mockups.</li>
+<li>Move from browser storage to a real database with an owner login.</li>
+</ul>
+<div class="chips"><span class="chip">Requirements</span><span class="chip">Use cases</span><span class="chip">BPMN</span><span class="chip">ERD</span><span class="chip">Project management</span><span class="chip">Dashboard design</span><span class="chip">JavaScript</span></div></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="maple-bean.html">Maple &amp; Bean Q3 sales review <span class="arrow" aria-hidden="true">→</span></a></div></div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Gabriel Mosca · Toronto, Ontario</span>
+    <span><a href="../index.html">Back to all work</a></span>
+  </div>
+</footer>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

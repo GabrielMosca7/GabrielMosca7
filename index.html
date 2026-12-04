@@ -52,8 +52,13 @@
     <div class="wrap hero-grid">
       <div>
         <span class="avail"><i aria-hidden="true"></i>Available full-time from January 2027</span>
-        <h1>I turn business questions into <em>dashboards, data tools and working systems.</em></h1>
-        <p class="intro">I'm Gabriel, a Business Technology Management student at Toronto Metropolitan University. I map how a business works, find what the data says, and build something the owner can act on, like a quoting system for a trades business, a café sales review, or a backtesting app for futures data.</p>
+        <h1>Entry-level business and data analyst, <em>ready January 2027.</em></h1>
+        <p class="intro">I'm Gabriel. I completed my Business Technology Management degree requirements at Toronto Metropolitan University in December 2026 (convocation June 2027), and I'm looking for a data, BI or business analyst role in Toronto.</p>
+        <ul class="proofs">
+          <li><b>Project manager</b> on a six-person client capstone for a Toronto trades business</li>
+          <li><b>Built a SQL and Excel database</b> for the client's job and client records</li>
+          <li><b>Turned 11,600 orders into a dashboard</b> with staffing and pricing recommendations (simulated café data)</li>
+        </ul>
         <div class="hero-ctas">
           <a class="btn primary" href="#work">See the work <span class="arrow" aria-hidden="true">→</span></a>
           <a class="btn" href="#contact">Contact me</a>
@@ -79,7 +84,7 @@
       <div><dt>Available</dt><dd>Full-time from January 2027</dd></div>
       <div><dt>Education</dt><dd>B.Comm (Hons.) Business Technology Management, TMU · requirements complete Dec 2026</dd></div>
       <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-      <div><dt>Proof</dt><dd>5 working projects, including a client capstone</dd></div>
+      <div><dt>Proof</dt><dd>Client capstone as project manager, plus 3 live case studies</dd></div>
     </dl>
   </section>
 
@@ -133,13 +138,13 @@
         <article class="case reveal" id="mnq-replay-desk">
           <a class="case-shot" href="work/mnq-replay-desk.html" tabindex="-1" aria-hidden="true"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="" loading="lazy"></a>
           <div class="case-body">
-            <span class="label mark">Time-series analysis · Web app · Nov 2026</span>
+            <span class="label mark">Data validation · Time-series analysis · Nov 2026</span>
             <h3><a href="work/mnq-replay-desk.html">MNQ Replay Desk</a></h3>
             <p class="case-sum">A bar-by-bar replay simulator for Micro Nasdaq futures that keeps every practice trade, so results can be reviewed and compared later.</p>
             <p class="proof">Checking the chart against TradingView caught a <b>4-hour data shift</b>, which I traced to UTC timestamps being read as Eastern time.</p>
             <dl class="facts">
               <div><dt>Data</dt><dd>1-minute bars rolled up to 5 higher timeframes</dd></div>
-              <div><dt>Shows</dt><dd>Time-series aggregation, simulation logic, performance metrics</dd></div>
+              <div><dt>Shows</dt><dd>Data validation, time-series aggregation, avoiding look-ahead bias</dd></div>
               <div><dt>Built with</dt><dd>JavaScript, HTML Canvas, IndexedDB</dd></div>
             </dl>
             <div class="case-links">
@@ -152,23 +157,14 @@
 
       <div class="more reveal">
         <span class="label">Also built</span>
-        <div class="more-grid">
+        <div class="more-grid single">
           <article class="mini" id="replay-log">
             <img src="assets/img/replay-sm.webp" width="960" height="573" alt="Replay Log stats strip, trend chart and rule checks" loading="lazy">
             <div>
               <h3>Replay Log</h3>
-              <p>A practice-session journal that scores each session against evaluation rules and charts whether results are improving.</p>
+              <p>A performance-tracking app: log each practice session, score it against a set of rules, and chart whether results are improving. Includes filters and CSV export to Excel.</p>
               <div class="tags">KPI design · rules engine · SVG charts · CSV export</div>
               <a class="go" href="projects/replay-log/index.html">Open the app <span class="arrow" aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="mini" id="parlay-lab">
-            <img src="assets/img/parlay-sm.webp" width="960" height="573" alt="Parlay Lab expected-value verdict and leg inputs" loading="lazy">
-            <div>
-              <h3>Parlay Lab</h3>
-              <p>An expected-value calculator that strips the bookmaker's margin from odds, compares it with your own estimate and sizes the risk.</p>
-              <div class="tags">Probability · expected value · Kelly sizing</div>
-              <a class="go" href="projects/parlay-lab/index.html">Open the calculator <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -193,30 +189,29 @@
               <th scope="col"><a href="work/maple-bean.html">Maple &amp; Bean</a></th>
               <th scope="col"><a href="work/mnq-replay-desk.html">MNQ Desk</a></th>
               <th scope="col"><a href="projects/replay-log/index.html">Replay Log</a></th>
-              <th scope="col"><a href="projects/parlay-lab/index.html">Parlay Lab</a></th>
             </tr>
           </thead>
           <tbody>
-            <tr class="grp"><th colspan="6" scope="colgroup">Business analysis</th></tr>
-            <tr><th scope="row">Requirements and use cases</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Process mapping (BPMN as-is / to-be)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Data modelling (ERD)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Project management</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr class="grp"><th colspan="6" scope="colgroup">Data and analytics</th></tr>
-            <tr><th scope="row">Data cleaning and aggregation</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
-            <tr><th scope="row">KPI and metric design</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
-            <tr><th scope="row">Margin and profitability analysis</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Time-series analysis</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td></tr>
-            <tr><th scope="row">Probability and expected value</th><td></td><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr class="grp"><th colspan="6" scope="colgroup">Visualization and reporting</th></tr>
-            <tr><th scope="row">Dashboards that lead with a takeaway</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
-            <tr><th scope="row">Charts (D3.js, Canvas, SVG)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
-            <tr class="grp"><th colspan="6" scope="colgroup">Tools and technology</th></tr>
-            <tr><th scope="row">SQL</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Excel</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Python (pandas)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">JavaScript, HTML and CSS</th><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr><th scope="row">CSV import and export</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+            <tr class="grp"><th colspan="5" scope="colgroup">Business analysis</th></tr>
+            <tr><th scope="row">Requirements and use cases</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Process mapping (BPMN as-is / to-be)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Data modelling (ERD)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Project management</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr class="grp"><th colspan="5" scope="colgroup">Data and analytics</th></tr>
+            <tr><th scope="row">Data cleaning and aggregation</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+            <tr><th scope="row">KPI and metric design</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr><th scope="row">Margin and profitability analysis</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
+            <tr><th scope="row">Time-series analysis</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
+            <tr><th scope="row">Statistics and performance metrics</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr class="grp"><th colspan="5" scope="colgroup">Visualization and reporting</th></tr>
+            <tr><th scope="row">Dashboards that lead with a takeaway</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr><th scope="row">Charts (D3.js, Canvas, SVG)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr class="grp"><th colspan="5" scope="colgroup">Tools and technology</th></tr>
+            <tr><th scope="row">SQL</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Excel</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Python (pandas)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
+            <tr><th scope="row">JavaScript, HTML and CSS</th><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
+            <tr><th scope="row">CSV import and export</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
           </tbody>
         </table>
       </div>
@@ -241,7 +236,7 @@
           <p>For my capstone, our six-person team took on S.B. Tiling, a Toronto tile-installation business with no website and no central record of its jobs. As project manager I set the scope, timeline and deliverables and ran progress updates with the client. I also built a SQL and Excel database for its job and client records, drew the process models, and built the working prototype.</p>
           <p>On my own time I build tools around data I care about, like café sales and futures prices. They're small, but each one goes from raw data to a decision: what to staff, what to reprice, or whether a strategy is improving.</p>
           <p>Outside school I've built custom trade-show booths at the Metro Toronto Convention Centre, worked as a server in a high-volume restaurant, and grew a social media brand to over 200,000 followers by tracking which posts performed. Each one taught me to check results against reality before trusting them.</p>
-          <div class="note-box"><span class="label">How I build</span>I use Claude as an AI pair-programmer. I define the problem, make the design and data decisions, and test the results against real sources. I'm glad to walk through how any project works.</div>
+          <div class="note-box"><span class="label">How I build</span>I use AI coding tools (Claude Code, Copilot, Cursor) the way many teams now do. I own the problem definition, requirements, data decisions and testing; the AI speeds up writing the code. Ask me to walk through any decision in any project.</div>
         </div>
         <div class="reveal">
           <span class="label" style="display:block;margin-bottom:16px">Background</span>

@@ -56,13 +56,24 @@
 <li><div><b>Join the cost sheet.</b> Gross margin per item = (revenue − ingredient cost) ÷ revenue.</div></li>
 <li><div><b>Choose the KPIs.</b> Revenue, gross profit, orders and average order, each with a September-versus-August change.</div></li>
 </ol>
-<p>One detail I handled: the quarter starts on a Wednesday and ends on a Wednesday, so the first and last weeks are partial. The chart shows them lighter, so they don't look like a sales drop.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">C · What I built</span><div class="cs-body"><h2>A dashboard that leads with the answer</h2>
+<p>One detail I handled: the quarter starts on a Wednesday and ends on a Wednesday, so the first and last weeks are partial. The chart shows them lighter, so they don't look like a sales drop.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">C · Method details</span><div class="cs-body"><h2>Definitions and data you can check</h2>
+<div class="defs-wrap"><table class="defs">
+<tr><th>Revenue</th><td>Sales after refunds</td></tr>
+<tr><th>Gross profit</th><td>Revenue − ingredient cost (COGS). Overheads aren't included.</td></tr>
+<tr><th>Gross margin</th><td>Gross profit ÷ revenue</td></tr>
+<tr><th>Average order value</th><td>Revenue ÷ number of orders</td></tr>
+<tr><th>Busiest day / hour</th><td>Average revenue per day for each weekday, and for each opening hour (7 a.m.–5 p.m.)</td></tr>
+<tr><th>Partial weeks</th><td>Weeks start Monday; the first and last weeks of the quarter are partial and shown lighter</td></tr>
+</table></div>
+<p>The summarized data behind every number on the dashboard:</p>
+<div class="downloads"><a class="btn sm" href="../projects/maple-bean/data/monthly.csv">monthly.csv</a><a class="btn sm" href="../projects/maple-bean/data/weekly.csv">weekly.csv</a><a class="btn sm" href="../projects/maple-bean/data/weekday.csv">weekday.csv</a><a class="btn sm" href="../projects/maple-bean/data/hourly.csv">hourly.csv</a><a class="btn sm" href="../projects/maple-bean/data/items.csv">items.csv</a></div>
+<div class="callout">The sales are simulated. I generated them to practise the full workflow, from raw transactions to a recommendation, before working with real business data.</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">D · What I built</span><div class="cs-body"><h2>A dashboard that leads with the answer</h2>
 <ul>
 <li>A one-sentence recommendation at the top, generated from the data.</li>
 <li>Four KPI tiles, a weekly revenue chart, busiest days and busiest hours.</li>
 <li>A menu-item table ranked by revenue, with margins under 70% flagged.</li>
 <li>A month-by-month table for anyone who wants the detail.</li>
-</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">D · Results</span><div class="cs-body"><h2>What the data says</h2>
+</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">E · Results</span><div class="cs-body"><h2>What the data says</h2>
 <div class="stats">
 <div class="stat"><span class="v">$107,119</span><span class="k">Q3 revenue</span></div>
 <div class="stat"><span class="v">73.3%</span><span class="k">gross margin ($78,546)</span></div>
@@ -75,7 +86,7 @@
 <li><strong>Review food pricing first.</strong> Food items earn 62–64% margins against 79–85% for coffee drinks. The turkey panini is lowest at 61.6%.</li>
 <li><strong>Watch September.</strong> Revenue was 5.1% lower than in August.</li>
 </ul>
-<div class="callout">These figures come from simulated data, so they show the method, not a real café's results.</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">E · Limitations and next steps</span><div class="cs-body"><h2>What I would add</h2>
+</div></section><section class="cs-sec wrap reveal"><span class="label mark">F · Limitations and next steps</span><div class="cs-body"><h2>What I would add</h2>
 <ul>
 <li>The costs are ingredients only. Rent, wages and other overheads aren't in the data, so this is gross profit, not net profit.</li>
 <li>Next steps would be a quarter-over-quarter comparison and a simple scenario: what a price change on the lowest-margin items would do to profit.</li>

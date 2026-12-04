@@ -67,7 +67,19 @@
 <p>When I compared my chart with TradingView, every candle was <strong>four hours off</strong>. I traced it to UTC timestamps being read as Eastern time. The import screen now asks which time zone the timestamps use.</p>
 <p>It was a good reminder that a clean-looking chart can still be wrong. Checking output against a trusted source is now part of how I test any data work.</p>
 <div class="callout">The demo loads synthetic sample data. Import your own 1-minute CSV under Market data to use real prices.</div>
-<div class="chips"><span class="chip">Time-series aggregation</span><span class="chip">Simulation logic</span><span class="chip">Performance metrics</span><span class="chip">Data validation</span><span class="chip">JavaScript</span><span class="chip">Canvas</span></div></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="sb-tiling.html">S.B. Tiling customer &amp; job system <span class="arrow" aria-hidden="true">→</span></a></div></div>
+<div class="chips"><span class="chip">Time-series aggregation</span><span class="chip">Simulation logic</span><span class="chip">Performance metrics</span><span class="chip">Data validation</span><span class="chip">JavaScript</span><span class="chip">Canvas</span></div></div></section><section class="cs-sec wrap reveal"><span class="label mark">E · Why it matters beyond trading</span><div class="cs-body"><h2>The same skills, applied to business data</h2>
+<ul>
+<li><strong>Validate against a trusted source.</strong> The 4-hour shift was only caught by comparing my output with TradingView. Reconciling a report against a system of record is the same check.</li>
+<li><strong>Avoid look-ahead bias.</strong> Using only data available at each point in time is the same discipline as keeping future information out of a forecast.</li>
+<li><strong>Define metrics precisely.</strong> Every number has a written definition, so two people reading the stats reach the same conclusion.</li>
+</ul>
+<div class="defs-wrap"><table class="defs">
+<tr><th>Win rate</th><td>Winning trades ÷ closed trades</td></tr>
+<tr><th>Profit factor</th><td>Gross profit from winners ÷ gross loss from losers</td></tr>
+<tr><th>Expectancy</th><td>Net P&amp;L ÷ number of trades: the average result per trade</td></tr>
+<tr><th>Average R</th><td>Average of each trade's P&amp;L ÷ the risk at entry</td></tr>
+<tr><th>Max drawdown</th><td>Largest drop in account equity from a previous peak</td></tr>
+</table></div></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="sb-tiling.html">S.B. Tiling customer &amp; job system <span class="arrow" aria-hidden="true">→</span></a></div></div>
 </main>
 <footer class="site">
   <div class="wrap">

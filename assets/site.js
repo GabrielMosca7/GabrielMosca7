@@ -2,7 +2,7 @@
 
 /* ---- Edit these when you have them. Empty values stay hidden on the page. ---- */
 window.SITE_LINKS = {
-  linkedin: '',            // e.g. 'https://www.linkedin.com/in/your-handle'
+  linkedin: 'https://www.linkedin.com/in/gabrielmosca7/',
   resume: 'resume.pdf'     // upload resume.pdf next to index.html; the button appears automatically
 };
 

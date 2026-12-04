@@ -46,17 +46,17 @@
   <h1>Maple &amp; Bean Q3 sales review</h1>
   <p class="lede">A one-page sales review that tells a café owner when to staff up, what sells, and which price to look at first. It uses simulated sales for a fictional café, July to September 2026.</p>
   <div class="cs-ctas"><a class="btn primary" href="../projects/maple-bean/index.html">Open the live dashboard <span class="arrow" aria-hidden="true">→</span></a></div>
-  <dl class="cs-meta"><div><dt>Type</dt><dd>Data analysis and dashboard</dd></div><div><dt>Data</dt><dd>Simulated café sales and a cost sheet</dd></div><div><dt>Built with</dt><dd>Python, D3.js, HTML/CSS</dd></div><div><dt>Timeline</dt><dd>October 2026</dd></div></dl>
-</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/maple.webp" width="1440" height="860" alt="Maple and Bean dashboard with a one-line recommendation, four KPI tiles and a weekly revenue chart"><figcaption>The dashboard opens with a plain-language recommendation, then the four numbers that matter.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">A · The problem</span><div class="cs-body"><h2>A quarter of sales, but no clear picture</h2>
+  <dl class="cs-meta"><div><dt>Type</dt><dd>Data analysis and dashboard</dd></div><div><dt>Data</dt><dd>Simulated café sales and a cost sheet</dd></div><div><dt>Audience</dt><dd>A small café owner (fictional)</dd></div><div><dt>Timeline</dt><dd>October 2026</dd></div></dl>
+</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/maple.webp" width="1440" height="860" alt="Maple and Bean dashboard with a one-line recommendation, four KPI tiles and a weekly revenue chart"><figcaption>The dashboard opens with a plain-language recommendation, then the four numbers that matter.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">Business question</span><div class="cs-body"><h2>A quarter of sales, but no clear picture</h2>
 <p>A small café owner has three months of sales and a sheet of ingredient costs per menu item. What's missing is a quick answer to three questions: <strong>when are we busiest, what earns the most, and which items earn the least per sale?</strong></p>
-<p>The answers drive staffing and pricing, the two levers a small café controls most directly.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">B · The approach</span><div class="cs-body"><h2>Clean, aggregate, join, then decide what to show</h2>
+<p>The answers drive staffing and pricing, the two levers a small café controls most directly.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">Analysis</span><div class="cs-body"><h2>Clean, aggregate, join, then decide what to show</h2>
 <ol class="steps">
 <li><div><b>Clean the sales.</b> A Python script cleans the raw transactions and nets out refunds.</div></li>
 <li><div><b>Aggregate five ways.</b> Revenue and orders summed by month, week, day of week, hour and menu item.</div></li>
 <li><div><b>Join the cost sheet.</b> Gross margin per item = (revenue − ingredient cost) ÷ revenue.</div></li>
 <li><div><b>Choose the KPIs.</b> Revenue, gross profit, orders and average order, each with a September-versus-August change.</div></li>
 </ol>
-<p>One detail I handled: the quarter starts on a Wednesday and ends on a Wednesday, so the first and last weeks are partial. The chart shows them lighter, so they don't look like a sales drop.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">C · Method details</span><div class="cs-body"><h2>Definitions and data you can check</h2>
+<p>One detail I handled: the quarter starts on a Wednesday and ends on a Wednesday, so the first and last weeks are partial. The chart shows them lighter, so they don't look like a sales drop.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">Analysis detail</span><div class="cs-body"><h2>Definitions and data you can check</h2>
 <div class="defs-wrap"><table class="defs">
 <tr><th>Revenue</th><td>Sales after refunds</td></tr>
 <tr><th>Gross profit</th><td>Revenue − ingredient cost (COGS). Overheads aren't included.</td></tr>
@@ -67,13 +67,7 @@
 </table></div>
 <p>The summarized data behind every number on the dashboard:</p>
 <div class="downloads"><a class="btn sm" href="../projects/maple-bean/data/monthly.csv">monthly.csv</a><a class="btn sm" href="../projects/maple-bean/data/weekly.csv">weekly.csv</a><a class="btn sm" href="../projects/maple-bean/data/weekday.csv">weekday.csv</a><a class="btn sm" href="../projects/maple-bean/data/hourly.csv">hourly.csv</a><a class="btn sm" href="../projects/maple-bean/data/items.csv">items.csv</a></div>
-<div class="callout">The sales are simulated. I generated them to practise the full workflow, from raw transactions to a recommendation, before working with real business data.</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">D · What I built</span><div class="cs-body"><h2>A dashboard that leads with the answer</h2>
-<ul>
-<li>A one-sentence recommendation at the top, generated from the data.</li>
-<li>Four KPI tiles, a weekly revenue chart, busiest days and busiest hours.</li>
-<li>A menu-item table ranked by revenue, with margins under 70% flagged.</li>
-<li>A month-by-month table for anyone who wants the detail.</li>
-</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">E · Results</span><div class="cs-body"><h2>What the data says</h2>
+<div class="callout">The sales are simulated. I generated them to practise the full workflow, from raw transactions to a recommendation, before working with real business data.</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">Recommendation</span><div class="cs-body"><h2>What the owner should do</h2>
 <div class="stats">
 <div class="stat"><span class="v">$107,119</span><span class="k">Q3 revenue</span></div>
 <div class="stat"><span class="v">73.3%</span><span class="k">gross margin ($78,546)</span></div>
@@ -86,12 +80,18 @@
 <li><strong>Review food pricing first.</strong> Food items earn 62–64% margins against 79–85% for coffee drinks. The turkey panini is lowest at 61.6%.</li>
 <li><strong>Watch September.</strong> Revenue was 5.1% lower than in August.</li>
 </ul>
-</div></section><section class="cs-sec wrap reveal"><span class="label mark">F · Limitations and next steps</span><div class="cs-body"><h2>What I would add</h2>
+</div></section><section class="cs-sec wrap reveal"><span class="label mark">Deliverable</span><div class="cs-body"><h2>A dashboard that leads with the answer</h2>
+<ul>
+<li>A one-sentence recommendation at the top, generated from the data.</li>
+<li>Four KPI tiles, a weekly revenue chart, busiest days and busiest hours.</li>
+<li>A menu-item table ranked by revenue, with margins under 70% flagged.</li>
+<li>A month-by-month table for anyone who wants the detail.</li>
+</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">Next steps</span><div class="cs-body"><h2>What I would add</h2>
 <ul>
 <li>The costs are ingredients only. Rent, wages and other overheads aren't in the data, so this is gross profit, not net profit.</li>
 <li>Next steps would be a quarter-over-quarter comparison and a simple scenario: what a price change on the lowest-margin items would do to profit.</li>
 </ul>
-<div class="chips"><span class="chip">Python</span><span class="chip">Data cleaning</span><span class="chip">Aggregation</span><span class="chip">KPI design</span><span class="chip">Margin analysis</span><span class="chip">D3.js</span></div></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="mnq-replay-desk.html">MNQ Replay Desk <span class="arrow" aria-hidden="true">→</span></a></div></div>
+<div class="chips"><span class="chip">Python</span><span class="chip">Data cleaning</span><span class="chip">Aggregation</span><span class="chip">KPI design</span><span class="chip">Margin analysis</span><span class="chip">Recommendations</span></div><p class="tools-line"><strong>Tools:</strong> Python (pandas) for cleaning and aggregation; D3.js for the charts.</p></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="mnq-replay-desk.html">MNQ Replay Desk <span class="arrow" aria-hidden="true">→</span></a></div></div>
 </main>
 <footer class="site">
   <div class="wrap">

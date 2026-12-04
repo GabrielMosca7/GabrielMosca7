@@ -73,7 +73,7 @@
       <div class="sheet" aria-label="Screens from three projects">
         <figure class="s1"><img src="assets/img/sb-quote-sm.webp" width="960" height="573" alt="S.B. Tiling quote builder with line items, tax and saved versions" fetchpriority="high"><figcaption><b>Quote builder</b><span>S.B. Tiling</span></figcaption></figure>
         <figure class="s2"><img src="assets/img/maple-sm.webp" width="960" height="573" alt="Maple and Bean dashboard with revenue, profit and order tiles"><figcaption><b>Sales review</b><span>Maple &amp; Bean</span></figcaption></figure>
-        <figure class="s3"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="MNQ Replay Desk candlestick chart with VWAP and order ticket"><figcaption><b>Replay chart</b><span>MNQ Desk</span></figcaption></figure>
+        <figure class="s3"><img src="assets/img/sb-customer-sm.webp" width="960" height="573" alt="S.B. Tiling customer website with request-a-quote button"><figcaption><b>Customer site</b><span>S.B. Tiling</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -84,7 +84,7 @@
       <div><dt>Available</dt><dd>Full-time from January 2027</dd></div>
       <div><dt>Education</dt><dd>B.Comm (Hons.) Business Technology Management, TMU · requirements complete Dec 2026</dd></div>
       <div><dt>Location</dt><dd>Toronto, Ontario</dd></div>
-      <div><dt>Proof</dt><dd>Client capstone as project manager, plus 3 live case studies</dd></div>
+      <div><dt>Proof</dt><dd>Client capstone as project manager, plus a sales analysis with live demos</dd></div>
     </dl>
   </section>
 
@@ -93,7 +93,7 @@
       <div class="sec-head">
         <span class="label">01 · Work</span>
         <h2 id="work-h">Selected work</h2>
-        <p>Three case studies, each with a live version you can open. Every project runs in the browser on sample data, so nothing private is exposed.</p>
+        <p>Two case studies, each told as business question, analysis, recommendation and result, with a live version you can open. Every project runs on sample data, so nothing private is exposed.</p>
       </div>
 
       <div class="work-list">
@@ -107,7 +107,7 @@
             <dl class="facts">
               <div><dt>My role</dt><dd>Project manager: scope, timeline, deliverables and client updates; drew the BPMN models</dd></div>
               <div><dt>Shows</dt><dd>Requirements, process mapping, data modelling, dashboard design</dd></div>
-              <div><dt>Built with</dt><dd>SQL, Excel, BPMN, ERD, JavaScript</dd></div>
+              <div><dt>Tools</dt><dd>SQL, Excel, BPMN, ERD</dd></div>
             </dl>
             <div class="case-links">
               <a class="btn primary" href="work/sb-tiling.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
@@ -126,7 +126,7 @@
             <dl class="facts">
               <div><dt>Data</dt><dd>3 months of simulated café sales plus a cost sheet</dd></div>
               <div><dt>Shows</dt><dd>Data cleaning, KPI design, margin analysis, visualization</dd></div>
-              <div><dt>Built with</dt><dd>Python, D3.js, HTML/CSS</dd></div>
+              <div><dt>Tools</dt><dd>Python (pandas), D3.js</dd></div>
             </dl>
             <div class="case-links">
               <a class="btn primary" href="work/maple-bean.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
@@ -134,30 +134,20 @@
             </div>
           </div>
         </article>
-
-        <article class="case reveal" id="mnq-replay-desk">
-          <a class="case-shot" href="work/mnq-replay-desk.html" tabindex="-1" aria-hidden="true"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="" loading="lazy"></a>
-          <div class="case-body">
-            <span class="label mark">Data validation · Time-series analysis · Nov 2026</span>
-            <h3><a href="work/mnq-replay-desk.html">MNQ Replay Desk</a></h3>
-            <p class="case-sum">A bar-by-bar replay simulator for Micro Nasdaq futures that keeps every practice trade, so results can be reviewed and compared later.</p>
-            <p class="proof">Checking the chart against TradingView caught a <b>4-hour data shift</b>, which I traced to UTC timestamps being read as Eastern time.</p>
-            <dl class="facts">
-              <div><dt>Data</dt><dd>1-minute bars rolled up to 5 higher timeframes</dd></div>
-              <div><dt>Shows</dt><dd>Data validation, time-series aggregation, avoiding look-ahead bias</dd></div>
-              <div><dt>Built with</dt><dd>JavaScript, HTML Canvas, IndexedDB</dd></div>
-            </dl>
-            <div class="case-links">
-              <a class="btn primary" href="work/mnq-replay-desk.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
-              <a class="btn" href="projects/mnq-replay-desk/index.html">Open the app</a>
-            </div>
-          </div>
-        </article>
       </div>
 
       <div class="more reveal">
         <span class="label">Also built</span>
-        <div class="more-grid single">
+        <div class="more-grid">
+          <article class="mini" id="mnq-replay-desk">
+            <img src="assets/img/mnq-sm.webp" width="960" height="573" alt="MNQ Replay Desk chart with replay controls" loading="lazy">
+            <div>
+              <h3>MNQ Replay Desk</h3>
+              <p>A tool for reviewing practice trades on market data. Checking its output against TradingView caught a 4-hour timestamp error: UTC read as Eastern time.</p>
+              <div class="tags">Data validation · time-series · performance metrics</div>
+              <a class="go" href="work/mnq-replay-desk.html">Read the case study <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
           <article class="mini" id="replay-log">
             <img src="assets/img/replay-sm.webp" width="960" height="573" alt="Replay Log stats strip, trend chart and rule checks" loading="lazy">
             <div>
@@ -194,32 +184,27 @@
           <tbody>
             <tr class="grp"><th colspan="5" scope="colgroup">Business analysis</th></tr>
             <tr><th scope="row">Requirements and use cases</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Process mapping (BPMN as-is / to-be)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Process mapping and redesign (BPMN)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
             <tr><th scope="row">Data modelling (ERD)</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Project management</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Project management and client updates</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
             <tr class="grp"><th colspan="5" scope="colgroup">Data and analytics</th></tr>
-            <tr><th scope="row">Data cleaning and aggregation</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
+            <tr><th scope="row">SQL and Excel database design</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
+            <tr><th scope="row">Data cleaning and aggregation (Python, pandas)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
             <tr><th scope="row">KPI and metric design</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
             <tr><th scope="row">Margin and profitability analysis</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
-            <tr><th scope="row">Time-series analysis</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td></tr>
+            <tr><th scope="row">Data validation against a trusted source</th><td></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td></tr>
             <tr><th scope="row">Statistics and performance metrics</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr class="grp"><th colspan="5" scope="colgroup">Visualization and reporting</th></tr>
+            <tr class="grp"><th colspan="5" scope="colgroup">Communicating results</th></tr>
+            <tr><th scope="row">Recommendations for non-analysts</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
             <tr><th scope="row">Dashboards that lead with a takeaway</th><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr><th scope="row">Charts (D3.js, Canvas, SVG)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr class="grp"><th colspan="5" scope="colgroup">Tools and technology</th></tr>
-            <tr><th scope="row">SQL</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Excel</th><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td><td></td></tr>
-            <tr><th scope="row">Python (pandas)</th><td></td><td><span class="dot" role="img" aria-label="central"></span></td><td></td><td></td></tr>
-            <tr><th scope="row">JavaScript, HTML and CSS</th><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
-            <tr><th scope="row">CSV import and export</th><td></td><td><span class="dot half" role="img" aria-label="supporting"></span></td><td><span class="dot" role="img" aria-label="central"></span></td><td><span class="dot" role="img" aria-label="central"></span></td></tr>
           </tbody>
         </table>
       </div>
       <div class="legend"><span><i class="dot" aria-hidden="true"></i>Central to the project</span><span><i class="dot half" aria-hidden="true"></i>Supporting</span><span>Scroll sideways on a phone to see every project</span></div>
       <div class="toolkit reveal">
-        <span class="label">Also in my toolkit</span>
-        <div class="chips"><span class="chip">Power BI</span><span class="chip">NumPy</span><span class="chip">Statistical analysis</span><span class="chip">Agile</span><span class="chip">Git</span><span class="chip">TypeScript</span><span class="chip">Flask</span><span class="chip">Recharts</span></div>
-        <p>Tools and methods I've used beyond the projects shown here.</p>
+        <span class="label">Tools</span>
+        <div class="chips"><span class="chip">SQL</span><span class="chip">Excel</span><span class="chip">Power BI</span><span class="chip">Python (pandas, NumPy)</span><span class="chip">Statistical analysis</span><span class="chip">BPMN modelling</span><span class="chip">Agile</span><span class="chip">Git</span></div>
+        <p>Prototypes and dashboards are built in JavaScript with AI coding tools.</p>
       </div>
     </div>
   </section>

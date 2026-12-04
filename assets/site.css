@@ -264,3 +264,4 @@ footer.site a{color:var(--muted)}
 .split ul{margin:0}
 @media (max-width:700px){.split{grid-template-columns:minmax(0,1fr)}}
 .downloads{display:flex;flex-wrap:wrap;gap:8px}
+.tools-line{font-size:15px;color:var(--muted);padding-top:var(--s-3);border-top:1px solid var(--line)}

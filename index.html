@@ -12,12 +12,12 @@
 <meta property="og:url" content="https://gabrielmosca7.github.io/GabrielMosca7/">
 <meta property="og:image" content="https://gabrielmosca7.github.io/GabrielMosca7/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1019" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <script type="application/ld+json">
@@ -25,7 +25,6 @@
  "jobTitle":"Business Technology Management student","address":{"@type":"PostalAddress","addressLocality":"Toronto","addressRegion":"ON","addressCountry":"CA"},
  "alumniOf":{"@type":"CollegeOrUniversity","name":"Toronto Metropolitan University"},"sameAs":["https://github.com/GabrielMosca7","https://www.linkedin.com/in/gabrielmosca7/"]}
 </script>
-<script>try{var t=localStorage.getItem("gm-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +41,6 @@
       </ul>
     </nav>
     <div class="nav-cta">
-      <div class="theme" role="group" aria-label="Colour theme"><button type="button" data-t="auto" aria-pressed="true" title="Match my device">Auto</button><button type="button" data-t="light" aria-pressed="false">Light</button><button type="button" data-t="dark" aria-pressed="false">Dark</button></div>
       <a class="btn sm" data-link="resume" href="resume.pdf" hidden>Résumé</a>
       <a class="btn sm primary" href="#contact">Get in touch</a>
     </div>
@@ -72,12 +70,10 @@
           <a data-link="linkedin" href="#" target="_blank" rel="noopener" hidden>LinkedIn ↗</a>
         </div>
       </div>
-      <div class="marks" aria-label="Project marks">
-        <a href="work/sb-tiling.html"><div data-mark="sb-tiling"></div><figcaption><b>S.B. Tiling</b>Process route from inquiry to accepted quote</figcaption></a>
-        <a href="work/maple-bean.html"><div data-mark="maple-bean"></div><figcaption><b>Maple &amp; Bean</b>14 weeks of revenue; the peak week in red</figcaption></a>
-        <a href="work/mnq-replay-desk.html"><div data-mark="mnq-replay-desk"></div><figcaption><b>MNQ Replay Desk</b>Bars past the red cursor stay hidden</figcaption></a>
-        <a href="projects/replay-log/index.html"><div data-mark="replay-log"></div><figcaption><b>Replay Log</b>Running P&amp;L; one session broke a rule</figcaption></a>
-        <p class="marks-note">Each mark is drawn from that project's own data.</p>
+      <div class="sheet" aria-label="Screens from three projects">
+        <figure class="s1"><img src="assets/img/sb-quote-sm.webp" width="960" height="573" alt="S.B. Tiling quote builder with line items, tax and saved versions" fetchpriority="high"><figcaption><b>Quote builder</b><span>S.B. Tiling</span></figcaption></figure>
+        <figure class="s2"><img src="assets/img/maple-sm.webp" width="960" height="573" alt="Maple and Bean dashboard with revenue, profit and order tiles"><figcaption><b>Sales review</b><span>Maple &amp; Bean</span></figcaption></figure>
+        <figure class="s3"><img src="assets/img/mnq-sm.webp" width="960" height="573" alt="MNQ Replay Desk candlestick chart with VWAP and order ticket"><figcaption><b>Replay chart</b><span>MNQ Desk</span></figcaption></figure>
       </div>
     </div>
   </section>
@@ -95,6 +91,7 @@
   <section class="section" id="work" aria-labelledby="work-h">
     <div class="wrap">
       <div class="sec-head">
+        <span class="label">01 · Work</span>
         <h2 id="work-h">Selected work</h2>
         <p>Three case studies, each with a live version you can open. Every project runs in the browser on sample data, so nothing private is exposed.</p>
       </div>
@@ -178,6 +175,7 @@
   <section class="section" id="skills" aria-labelledby="skills-h">
     <div class="wrap">
       <div class="sec-head">
+        <span class="label">02 · Skills</span>
         <h2 id="skills-h">Skills, with receipts</h2>
         <p>Each skill is linked to the project where you can see it in use. A filled dot means the skill is central to that project; an outline means it plays a supporting part.</p>
       </div>
@@ -229,6 +227,7 @@
   <section class="section" id="about" aria-labelledby="about-h">
     <div class="wrap">
       <div class="sec-head">
+        <span class="label">03 · About</span>
         <h2 id="about-h">Between the business and the build</h2>
       </div>
       <div class="about">
@@ -256,6 +255,7 @@
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap contact-grid">
       <div>
+        <span class="label">04 · Contact</span>
         <h2 id="contact-h" style="margin-top:16px">Hiring for an analyst role starting in 2027?</h2>
         <p>I'd like to hear about it. Email is the fastest way to reach me, and I'm happy to walk through any project on a call.</p>
       </div>

@@ -27,12 +27,6 @@ If the repository is renamed to `GabrielMosca7.github.io`, the site moves to `ht
 - In `404.html`, replace `/GabrielMosca7/` with `/`.
 - In all pages, `robots.txt` and `sitemap.xml`, replace `https://gabrielmosca7.github.io/GabrielMosca7/` with `https://gabrielmosca7.github.io/`.
 
-## Design
-
-The site uses the "analyst's bulletin" design language: Libre Caslon Text headlines, Public Sans text, one teal brand colour and one red for the single finding per view, light and dark themes, and project marks drawn from each project's data (in `assets/site.js`).
-
-**To go back to the previous blue design:** it is saved on the `design-v2-blue` branch. Ask Claude to restore it, or on GitHub open the branch, then copy its files back onto `main`.
-
 ## Updating
 
 Edit a file on GitHub (pencil icon) or upload a new version. The live site updates within a few minutes.

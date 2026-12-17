@@ -47,6 +47,7 @@
   <p class="lede">A TradingView-style replay simulator for practising Micro Nasdaq futures (MNQ) trades bar by bar. Unlike TradingView, it keeps every result after you jump to another date.</p>
   <div class="cs-ctas"><a class="btn primary" href="../projects/mnq-replay-desk/index.html">Open the live app <span class="arrow" aria-hidden="true">→</span></a><span class="label" style="align-self:center">Best on a computer</span></div>
   <dl class="cs-meta"><div><dt>Type</dt><dd>Data validation and time-series analysis</dd></div><div><dt>Data</dt><dd>1-minute MNQ bars; the demo uses synthetic sample data</dd></div><div><dt>Purpose</dt><dd>Reviewing practice trades over time</dd></div><div><dt>Timeline</dt><dd>November 2026</dd></div></dl>
+  <dl class="tldr"><div><dt>Question</dt><dd>Is my futures strategy actually improving across practice sessions?</dd></div><div><dt>What I did</dt><dd>Built a replay tool that keeps every trade and reports win rate, profit factor and drawdown by run.</dd></div><div><dt>Result</dt><dd>Checking it against TradingView caught a 4-hour timestamp error: UTC read as Eastern time.</dd></div></dl>
 </header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/mnq.webp" width="1440" height="860" alt="Candlestick chart with VWAP and moving averages, replay controls and an order ticket with stop loss and take profit"><figcaption>Replay view: 5-minute candles built from 1-minute data, VWAP and EMAs, and an order ticket with stop loss and take profit.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">The question</span><div class="cs-body"><h2>Is my strategy actually improving?</h2>
 <p>TradingView's replay mode lets you trade historical data bar by bar, but it <strong>clears your trades when you change the date or skip ahead</strong>. So a practice session can't be reviewed later or compared with other sessions.</p>
 <p>I wanted a record that shows whether a strategy is actually working, built from the same kind of data a trader sees.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">Analysis approach</span><div class="cs-body"><h2>Honest numbers first</h2>
@@ -64,20 +65,19 @@
 </ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">Result</span><div class="cs-body"><h2>The bug that taught me the most</h2>
 <p>When I compared my chart with TradingView, every candle was <strong>four hours off</strong>. I traced it to UTC timestamps being read as Eastern time. The import screen now asks which time zone the timestamps use.</p>
 <p>It was a good reminder that a clean-looking chart can still be wrong. Checking output against a trusted source is now part of how I test any data work.</p>
-<div class="callout">The demo loads synthetic sample data. Import your own 1-minute CSV under Market data to use real prices.</div>
-<div class="chips"><span class="chip">Time-series aggregation</span><span class="chip">Simulation logic</span><span class="chip">Performance metrics</span><span class="chip">Data validation</span></div></div></section><section class="cs-sec wrap reveal"><span class="label mark">Why it matters</span><div class="cs-body"><h2>The same skills, applied to business data</h2>
+<div class="callout">The demo loads synthetic sample data. Import your own 1-minute CSV under Market data to use real prices.</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">Why it matters</span><div class="cs-body"><h2>The same skills, applied to business data</h2>
 <ul>
 <li><strong>Validate against a trusted source.</strong> The 4-hour shift was only caught by comparing my output with TradingView. Reconciling a report against a system of record is the same check.</li>
 <li><strong>Avoid look-ahead bias.</strong> Using only data available at each point in time is the same discipline as keeping future information out of a forecast.</li>
 <li><strong>Define metrics precisely.</strong> Every number has a written definition, so two people reading the stats reach the same conclusion.</li>
 </ul>
-<div class="defs-wrap"><table class="defs">
+<details class="more-detail"><summary>How each metric is calculated</summary><div class="defs-wrap"><table class="defs">
 <tr><th>Win rate</th><td>Winning trades ÷ closed trades</td></tr>
 <tr><th>Profit factor</th><td>Gross profit from winners ÷ gross loss from losers</td></tr>
 <tr><th>Expectancy</th><td>Net P&amp;L ÷ number of trades: the average result per trade</td></tr>
 <tr><th>Average R</th><td>Average of each trade's P&amp;L ÷ the risk at entry</td></tr>
 <tr><th>Max drawdown</th><td>Largest drop in account equity from a previous peak</td></tr>
-</table></div><p class="tools-line"><strong>Tools:</strong> JavaScript and HTML Canvas, built with AI coding tools; CSV for data in and out.</p></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="sb-tiling.html">S.B. Tiling customer &amp; job system <span class="arrow" aria-hidden="true">→</span></a></div></div>
+</table></div></details><p class="tools-line"><strong>Tools:</strong> JavaScript and HTML Canvas, built with AI coding tools; CSV for data in and out.</p></div></section><div class="wrap"><div class="next"><span class="label">Next case study</span><a class="big" href="sb-tiling.html">S.B. Tiling customer &amp; job system <span class="arrow" aria-hidden="true">→</span></a></div></div>
 </main>
 <footer class="site">
   <div class="wrap">

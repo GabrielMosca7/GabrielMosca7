@@ -36,7 +36,6 @@
     </nav>
     <div class="nav-cta">
       <a class="btn sm" data-link="resume" href="../resume.pdf" hidden>Résumé</a>
-      <a class="btn sm primary" href="../index.html#contact">Get in touch</a>
     </div>
   </div>
 </header>
@@ -44,13 +43,13 @@
 <header class="cs-head wrap">
   <div class="crumb"><a href="../index.html#work">Work</a><span aria-hidden="true">/</span><span>S.B. Tiling</span></div>
   <h1>S.B. Tiling customer &amp; job system</h1>
-  <p class="lede">A capstone client project. A Toronto tile-installation business ran on referrals, phone calls and memory. Our team designed a better way to handle inquiries and quotes, and I built a working prototype of it.</p>
-  <div class="cs-ctas"><a class="btn primary" href="../projects/sb-tiling/index.html">Open the live prototype <span class="arrow" aria-hidden="true">→</span></a><span class="label" style="align-self:center">Sample data only</span></div>
-  <dl class="cs-meta"><div><dt>Type</dt><dd>Client capstone (ITM 900, TMU)</dd></div><div><dt>My role</dt><dd>Project manager; built the SQL/Excel database; drew the BPMN models; built the prototype</dd></div><div><dt>Team</dt><dd>Six students</dd></div><div><dt>Timeline</dt><dd>Fall 2026</dd></div></dl>
+  <p class="cs-facts">Client capstone (ITM 900, TMU) · Project manager on a team of six · Fall 2026</p>
+  <div class="cs-ctas"><a class="btn primary" href="../projects/sb-tiling/index.html">Open the live prototype <span class="arrow" aria-hidden="true">→</span></a></div>
+  
   <dl class="tldr"><div><dt>Question</dt><dd>A Toronto tile business tracked inquiries and quotes by phone and memory. How could it stop losing details?</dd></div><div><dt>What I did</dt><dd>As project manager, I set scope and timeline, modelled the process in BPMN, built a SQL and Excel database, and built a working prototype.</dd></div><div><dt>Result</dt><dd>Two use cases work end to end: online inquiries and itemized quotes. The owner can try the process, not just read about it.</dd></div></dl>
-</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/sb-owner.webp" width="1440" height="860" alt="Owner dashboard showing new inquiries, quotes waiting, quote pipeline by status and inquiries by type of work"><figcaption>The owner dashboard: new inquiries, quotes waiting on a decision, and the quote pipeline by status.</figcaption></figure></div><section class="cs-sec wrap reveal"><span class="label mark">Business question</span><div class="cs-body"><h2>A growing business with no system behind it</h2>
+</header><div class="wrap reveal"><figure class="shot"><img src="../assets/img/sb-owner.webp" width="1440" height="860" alt="Owner dashboard showing new inquiries, quotes waiting, quote pipeline by status and inquiries by type of work"><figcaption>The owner dashboard: new inquiries, quotes waiting on a decision, and the quote pipeline by status.</figcaption></figure></div><section class="cs-sec wrap reveal"><div class="cs-body"><h2>The business question</h2>
 <p>S.B. Tiling installs tile in Toronto homes: bathrooms, kitchen backsplashes, floors and shower surrounds. Work comes in through referrals and phone calls. When we started, there was <strong>no website and no central record</strong> of inquiries, quotes, jobs, invoices or payments.</p>
-<p>That matters because every inquiry depends on someone remembering to follow up, and every quote is rebuilt from scratch. The people who benefit from fixing it are the owner, who spends less time on admin, and customers, who get a clear, itemized price.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">Analysis</span><div class="cs-body"><h2>From current process to a scoped solution</h2>
+<p>That matters because every inquiry depends on someone remembering to follow up, and every quote is rebuilt from scratch. The people who benefit from fixing it are the owner, who spends less time on admin, and customers, who get a clear, itemized price.</p></div></section><section class="cs-sec wrap reveal"><div class="cs-body"><h2>Analysis</h2>
 <ol class="steps">
 <li><div><b>Requirements and use cases.</b> The team documented what the owner and customers need, then wrote the use cases the system would support.</div></li>
 <li><div><b>As-is and to-be process models.</b> I drew both BPMN models: how an inquiry becomes a job today, and how it would flow with the new system.</div></li>
@@ -62,31 +61,15 @@
 <li><strong>The owner stays in control.</strong> The owner sets every price and approves any extra work. The system only adds up the amounts and handles the admin.</li>
 <li><strong>Money is exact.</strong> Quote totals are calculated in whole cents, so line items, 13% HST and totals always add up.</li>
 <li><strong>Nothing is lost.</strong> Every saved quote keeps a version that can be restored, with an activity log for each inquiry.</li>
-</ul></div></section><section class="cs-sec wrap reveal"><span class="label mark">My contribution</span><div class="cs-body"><h2>What I did, and what the team did</h2>
-<div class="split">
-<div><h3>My work</h3><ul>
-<li>Project manager: set the scope, timeline and deliverables, and ran progress updates with the client</li>
-<li>Modelled the current inquiry-to-invoice process in BPMN and designed a simpler future-state process</li>
-<li>Built the SQL and Excel database for job and client records, replacing scattered spreadsheets</li>
-<li>Built the working prototype of the two in-scope use cases</li>
-</ul></div>
-<div><h3>Shared team deliverables</h3><ul>
-<li>Requirements and use cases</li>
-<li>Data model (ERD)</li>
-<li>The ITM 900 final report, November 2026</li>
-</ul></div>
-</div></div></section><section class="cs-sec wrap reveal"><span class="label mark">Recommendation</span><div class="cs-body"><h2>One place for inquiries and quotes</h2>
+</ul></div></section><section class="cs-sec wrap reveal"><div class="cs-body"><h2>My contribution</h2>
+<p><strong>My work:</strong> project management (scope, timeline, deliverables and client updates), the as-is and to-be BPMN models, the SQL and Excel database for job and client records, and the working prototype.</p>
+<p><strong>Shared with the team:</strong> requirements and use cases, the data model (ERD), and the ITM 900 final report in November 2026.</p></div></section><section class="cs-sec wrap reveal"><div class="cs-body"><h2>Recommendation</h2>
 <p>The team recommended a simple system for the two steps scoped first: taking inquiries and preparing quotes. I built a working prototype so the owner could try the process, not just read about it.</p>
 <p><strong>For customers:</strong> a website covering services, sample work and a four-step process, ending in a 3-step inquiry form. A submitted inquiry appears straight away in the owner's dashboard.</p>
 <p><strong>For the owner:</strong> a dashboard with new inquiries, quotes waiting and the pipeline by status. Each inquiry has a status tracker (received, quote drafted, sent, accepted) and opens into a quote builder. The builder has line items, quick-add lines for common work, a tax rate, notes for the customer and saved versions.</p>
-<div class="two-shots"><figure class="shot"><img src="../assets/img/sb-customer.webp" width="1440" height="860" alt="Customer website hero for S.B. Tiling with request-a-quote button" loading="lazy"><figcaption>Customer site. The photos are placeholders until real project photos are added.</figcaption></figure><figure class="shot"><img src="../assets/img/sb-quote.webp" width="1440" height="860" alt="Quote builder with three line items, quick-add buttons, tax rate and status controls" loading="lazy"><figcaption>Quote builder: owner-set prices, live totals and saved versions.</figcaption></figure></div></div></section><section class="cs-sec wrap reveal"><span class="label mark">Result</span><div class="cs-body"><h2>What the prototype delivers</h2>
-<div class="stats">
-<div class="stat"><span class="v">2</span><span class="k">use cases working end to end</span></div>
-<div class="stat"><span class="v">4</span><span class="k">quote statuses tracked, from draft to declined</span></div>
-<div class="stat"><span class="v">13%</span><span class="k">HST applied by default, editable per quote</span></div>
-<div class="stat"><span class="v">3</span><span class="k">modules shown as labelled mockups</span></div>
-</div>
-<p>It's a prototype running on sample data, so there are no live business results yet. What it shows is the full path from analysis (requirements, BPMN and ERD) to a tool the owner could actually use.</p></div></section><section class="cs-sec wrap reveal"><span class="label mark">Next steps</span><div class="cs-body"><h2>What would come next</h2>
+<div class="two-shots"><figure class="shot"><img src="../assets/img/sb-customer.webp" width="1440" height="860" alt="Customer website hero for S.B. Tiling with request-a-quote button" loading="lazy"><figcaption>Customer site. The photos are placeholders until real project photos are added.</figcaption></figure><figure class="shot"><img src="../assets/img/sb-quote.webp" width="1440" height="860" alt="Quote builder with three line items, quick-add buttons, tax rate and status controls" loading="lazy"><figcaption>Quote builder: owner-set prices, live totals and saved versions.</figcaption></figure></div></div></section><section class="cs-sec wrap reveal"><div class="cs-body"><h2>Result</h2>
+<p><strong>Two use cases work end to end:</strong> an inquiry sent from the customer site appears in the owner's dashboard, and the owner can turn it into an itemized quote with tax, saved versions and a status. Jobs, invoices and reviews are labelled mockups.</p>
+<p>It's a prototype running on sample data, so there are no live business results yet. What it shows is the full path from analysis (requirements, BPMN and ERD) to a tool the owner could actually use.</p></div></section><section class="cs-sec wrap reveal"><div class="cs-body"><h2>Next steps</h2>
 <ul>
 <li>Replace the sample renders with photos of completed projects before any launch.</li>
 <li>Build the jobs, invoices and reviews modules that are currently mockups.</li>

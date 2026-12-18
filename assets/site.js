@@ -88,3 +88,69 @@ window.SITE_LINKS = {
 
   var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
 })();
+
+/* Magnetic pull for the See how this works label and arrow (draft) */
+(function(){
+  var c=document.querySelector('.see-how');
+  if(!c||!window.matchMedia('(hover:hover)').matches||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var l=c.querySelector('.see-how-label');
+  c.addEventListener('mousemove',function(e){
+    var r=l.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2);
+    c.style.setProperty('--mx',Math.round(x*.12)+'px');
+    c.style.setProperty('--my',Math.round(y*.3)+'px');
+  });
+  c.addEventListener('mouseleave',function(){c.style.removeProperty('--mx');c.style.removeProperty('--my');});
+})();
+
+/* Portrait-mode focus for project images (draft) */
+(function(){
+  if(!window.matchMedia('(hover:hover)').matches)return;
+  var blurred=[],active=null;
+  var vg=document.createElement('div');vg.className='fx-vignette';vg.setAttribute('aria-hidden','true');document.body.appendChild(vg);
+  function place(){
+    if(!active)return;var r=active.getBoundingClientRect();
+    vg.style.setProperty('--x',Math.round(r.left+r.width/2)+'px');vg.style.setProperty('--y',Math.round(r.top+r.height/2)+'px');
+    vg.style.setProperty('--rx',Math.round(r.width*.72)+'px');vg.style.setProperty('--ry',Math.round(r.height*.72)+'px');
+  }
+  window.addEventListener('scroll',place,{passive:true});
+  function off(){blurred.forEach(function(e){e.classList.remove('fx-blur')});blurred=[];vg.classList.remove('on');if(active){active.classList.remove('fx-on');active=null;}}
+  function on(t){
+    off();active=t;t.classList.add('fx-on');place();vg.classList.add('on');
+    var n=t;
+    while(n&&n!==document.body){
+      var p=n.parentElement;if(!p)break;
+      Array.prototype.forEach.call(p.children,function(c){
+        if(c!==n&&c.tagName!=='SCRIPT'&&c.tagName!=='STYLE'&&c.tagName!=='LINK'){c.classList.add('fx-blur');blurred.push(c);}
+      });
+      n=p;
+    }
+  }
+  document.querySelectorAll('.case-shot,.frame,.shot').forEach(function(t){
+    var timer;
+    t.addEventListener('mouseenter',function(){clearTimeout(timer);timer=setTimeout(function(){on(t)},90)});
+    t.addEventListener('mouseleave',function(){clearTimeout(timer);off();t.classList.remove('fx-drag');t.style.removeProperty('--tx');t.style.removeProperty('--ty');t._tx=0;t._ty=0;});
+    if(!window.matchMedia('(prefers-reduced-motion:reduce)').matches){
+      t._tx=0;t._ty=0;
+      t.addEventListener('mousemove',function(e){
+        var r=t.getBoundingClientRect(),cx=r.left+r.width/2-t._tx,cy=r.top+r.height/2-t._ty;
+        var nx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width/2))),ny=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height/2)));
+        t._tx=Math.round(nx*10);t._ty=Math.round(ny*8);
+        t.classList.add('fx-drag');t.style.setProperty('--tx',t._tx+'px');t.style.setProperty('--ty',t._ty+'px');
+      });
+    }
+  });
+})();
+
+/* Gentle magnetic drift for the headshot row (draft) */
+(function(){
+  var w=document.querySelector('.who');
+  if(!w||!window.matchMedia('(hover:hover)').matches||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var tx=0,ty=0;
+  w.addEventListener('mousemove',function(e){
+    var r=w.getBoundingClientRect(),cx=r.left+r.width/2-tx,cy=r.top+r.height/2-ty;
+    var nx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width/2))),ny=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height/2)));
+    tx=Math.round(nx*6);ty=Math.round(ny*4);
+    w.classList.add('fx-drag');w.style.setProperty('--tx',tx+'px');w.style.setProperty('--ty',ty+'px');w.style.setProperty('--sc','1.03');
+  });
+  w.addEventListener('mouseleave',function(){tx=0;ty=0;w.classList.remove('fx-drag');['--tx','--ty','--sc'].forEach(function(k){w.style.removeProperty(k)});});
+})();

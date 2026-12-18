@@ -377,3 +377,38 @@ footer.site a{color:var(--muted)}
 .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.12)}
 .who strong{display:block;font:600 17px/1.25 var(--f-display);color:var(--ink)}
 .who .text-link{display:inline-block;margin-top:2px;font-size:14.5px}
+
+/* See how this works (draft): sits in the white space above the image, magnetic + grow and lift */
+.shot-wrap{position:relative;min-width:0}
+.case:nth-child(even) .shot-wrap{order:2}
+.see-how{--mx:0px;--my:0px;--lift:0px;--sc:1;display:flex;flex-direction:column;align-items:flex-end;margin:0 0 var(--s-3);padding:10px 0 0;text-decoration:none;color:var(--ink)}
+.see-how-label{display:inline-flex;align-items:center;padding:20px 34px;background:rgba(0,0,0,.82);color:#fff;border-radius:99px;font:700 clamp(22px,2.4vw,30px)/1 var(--f-display);letter-spacing:-.01em;box-shadow:0 8px 22px rgba(0,0,0,.16);transform:translate(var(--mx),calc(var(--my) + var(--lift))) scale(var(--sc));transition:transform .18s ease-out,box-shadow .25s ease,background .25s ease;will-change:transform}
+.see-how-arrow{display:block;width:130px;height:76px;margin:4px 48px 0 0;color:rgba(0,0,0,.82);transform:translate(calc(var(--mx)*.7),calc(var(--my)*.7 + var(--lift))) scale(var(--sc));transition:transform .18s ease-out}
+.see-how:hover,.see-how:focus-visible{--lift:-3px;--sc:1.07}
+.see-how:hover .see-how-label,.see-how:focus-visible .see-how-label{box-shadow:0 16px 34px rgba(0,0,0,.24);background:rgba(0,0,0,.9)}
+.see-how:active{--sc:.98;--lift:0px}
+.see-how:focus-visible{outline:3px solid #000;outline-offset:4px;border-radius:99px}
+@media (prefers-reduced-motion:no-preference){.see-how-arrow{animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{translate:0 5px}}}
+@media (max-width:520px){.see-how{align-items:center}.see-how-label{padding:16px 26px;font-size:21px}.see-how-arrow{width:92px;height:54px;margin-right:0}}
+
+/* Portrait-mode focus: blur everything except the hovered project image (draft) */
+.fx-blur{filter:blur(5px);opacity:.7;transition:filter .6s cubic-bezier(.22,.61,.36,1),opacity .6s cubic-bezier(.22,.61,.36,1)}
+.case-shot,.frame,.shot{transition:box-shadow .6s cubic-bezier(.22,.61,.36,1)}
+@media (prefers-reduced-motion:no-preference){.case-shot img,.frame img,.shot img{transition:transform .7s cubic-bezier(.22,.61,.36,1)}.case-shot:hover img,.frame:hover img,.shot:hover img{transform:scale(1.025)}}
+.case-shot.fx-on,.frame.fx-on,.shot.fx-on{box-shadow:0 24px 60px rgba(0,0,0,.18)}
+
+/* Vignette behind the focused image (draft) */
+.fx-vignette{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .6s cubic-bezier(.22,.61,.36,1);--x:50%;--y:50%;--rx:300px;--ry:200px;background:radial-gradient(ellipse calc(var(--rx)*2.6) calc(var(--ry)*2.6) at var(--x) var(--y),transparent 0,transparent 28%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.46) 100%)}
+.fx-vignette.on{opacity:1}
+
+/* Magnetic drift for project images (draft) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.case-shot,.frame,.shot{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform .45s cubic-bezier(.22,.61,.36,1),box-shadow .6s cubic-bezier(.22,.61,.36,1)}
+.case-shot.fx-drag,.frame.fx-drag,.shot.fx-drag{transition:transform .2s ease-out,box-shadow .6s cubic-bezier(.22,.61,.36,1)}
+}
+
+/* Gentle magnetic drift for the headshot row (draft) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+.who{width:fit-content;max-width:100%;transform:translate(var(--tx,0px),var(--ty,0px)) scale(var(--sc,1));transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.who.fx-drag{transition:transform .2s ease-out}
+}

@@ -2,23 +2,15 @@
    Layout concept: an analyst's working file. Left-aligned editorial column on a quiet
    ruled grid; mono labels act as file tabs; real screenshots carry the visuals. */
 :root{
-  --bg:#F5F6F8; --surface:#FFFFFF; --sunk:#ECEFF3; --ink:#0F1726; --ink-2:#2A3445; --muted:#5B6576; --line:#DCE1E8;
+  --bg:#FFFFFF; --surface:#FFFFFF; --sunk:#F4F4F5; --ink:#000000; --ink-2:#1F1F1F; --muted:#525252; --line:#E4E4E7;
   --accent:#1D4ED8; --accent-ink:#FFFFFF; --accent-soft:#E5ECFD; --mark:#9A5B12; --mark-soft:#FBF1E2; --ok:#15803D;
-  --shadow:0 1px 2px rgba(15,23,38,.06),0 8px 24px rgba(15,23,38,.06);
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.05); color-scheme:light;
   --f-display:"Familjen Grotesk","Avenir Next","Segoe UI",system-ui,sans-serif;
   --f-body:"Public Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px; --s-8:72px; --s-9:112px;
   --r:10px; --wrap:1120px; --nav-h:60px;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0B1019; --surface:#121925; --sunk:#0E141F; --ink:#E7EBF2; --ink-2:#C5CCD8; --muted:#94A0B4; --line:#232D3D;
-  --accent:#86A4FF; --accent-ink:#0B1019; --accent-soft:#1A2547; --mark:#E2B25E; --mark-soft:#2A2214; --ok:#4ADE80;
-  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0B1019; --surface:#121925; --sunk:#0E141F; --ink:#E7EBF2; --ink-2:#C5CCD8; --muted:#94A0B4; --line:#232D3D;
-  --accent:#86A4FF; --accent-ink:#0B1019; --accent-soft:#1A2547; --mark:#E2B25E; --mark-soft:#2A2214; --ok:#4ADE80;
-  --shadow:0 1px 2px rgba(0,0,0,.35); color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -357,3 +349,31 @@ footer.site a{color:var(--muted)}
 /* steps read as a list, not a boxed card */
 .steps{border:0;border-radius:0;background:none;border-top:1px solid var(--line)}
 .steps li{padding-inline:0}
+
+/* Images (Dec 2026): borderless, cropped to the key detail, lifted by a soft shadow. */
+:root{--img-shadow:0 0 0 1px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.06),0 14px 34px rgba(0,0,0,.10)}
+.frame,.case-shot,.shot{padding:0;background:var(--surface);border:0;border-radius:12px;box-shadow:var(--img-shadow);overflow:hidden}
+.frame img,.case-shot img,.shot img{display:block;width:100%;border:0;border-radius:0;background:var(--surface)}
+.frame img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.hero-shot img{box-shadow:none}
+.shot figcaption{border-top:1px solid var(--line);padding:10px 14px}
+.mini img{border-color:var(--line)}
+/* Black and white: black buttons and links, no blue. */
+:root{--accent:#000000;--accent-ink:#FFFFFF;--accent-soft:#F1F2F4}
+.text-link{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.text-link:hover{text-decoration-thickness:2px}
+.btn.primary:hover{background:#262626;border-color:#262626;filter:none}
+
+/* Stage + chip (Dec 2026): each preview sits on a pale stage, zoomed to a readable detail,
+   with one chip stating the result. */
+.frame,.case-shot{position:relative;padding:22px 22px 36px;background:#F1F2F4;border:0;border-radius:16px;box-shadow:none;overflow:hidden}
+.frame img,.case-shot img{border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 2px 4px rgba(0,0,0,.06),0 12px 28px rgba(0,0,0,.12)}
+.chip{position:absolute;left:34px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 13px;background:#fff;color:var(--ink);border-radius:99px;font:600 13.5px/1 var(--f-body);text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 6px 16px rgba(0,0,0,.12)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink)}
+@media (max-width:520px){.frame,.case-shot{padding:14px 14px 32px}.chip{left:22px;font-size:12.5px;padding:7px 11px}}
+
+/* Headshot + LinkedIn (Dec 2026) */
+.who{display:flex;align-items:center;gap:14px;margin:var(--s-4) 0}
+.avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.12)}
+.who strong{display:block;font:600 17px/1.25 var(--f-display);color:var(--ink)}
+.who .text-link{display:inline-block;margin-top:2px;font-size:14.5px}
